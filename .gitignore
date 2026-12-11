@@ -17,6 +17,7 @@ logs/
 # LaTeX build artifacts & private contact details
 cv/contact.tex
 cv/resume.pdf
+cv/.texbuild/
 cv/*.aux
 cv/*.log
 cv/*.out
