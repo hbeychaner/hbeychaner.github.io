@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- LaTeX CV module (`cv/` using Awesome-CV, `src/sitebuilder/cv/compiler.py`, `make cv` / `sitebuilder build-cv`, `cv/README.md`, `tests/test_cv.py`) and automatic XeLaTeX compilation in `.github/workflows/deploy.yml` so pushing updates to `cv/resume/*.tex` automatically refreshes the downloadable `/assets/cv.pdf`.
 - Interactive dark-themed Leaflet world map (`blog-map.js` + `LocationResolver` + `/blog/map-data.json`) pinning Travel Acorn posts by destination with click-to-filter integration.
 - Updated CV page (`content/pages/cv.md` + high-contrast Dimension styling + latest `/assets/cv.pdf`) from the November 2026 CV PDF.
 - `robots.txt` policy (`templates/robots.txt`) and `noai, noimageai` meta tags blocking AI/scraper bots and protecting `/assets/cv.pdf`.

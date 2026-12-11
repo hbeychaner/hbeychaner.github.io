@@ -4,7 +4,8 @@ Personal hub for **Brandon Eychaner**, hosting the restored **Travel Acorn** blo
 
 ## Architecture
 
-- **`src/sitebuilder/`**: Object-oriented Python 3.13 migration, media deduplication/optimization, link auditing, and static site generation pipeline using Pydantic v2 models, `pydantic-settings`, and constructor dependency injection.
+- **`src/sitebuilder/`**: Object-oriented Python 3.13 migration, media deduplication/optimization, geocoding, LaTeX CV compilation, and static site generation pipeline using Pydantic v2 models, `pydantic-settings`, and constructor dependency injection.
+- **`cv/`**: Awesome-CV LaTeX source (`cv/resume.tex` & `cv/resume/*.tex`); compiled automatically to `/assets/cv.pdf` on every push via GitHub Actions (or locally via `make cv`). See [cv/README.md](cv/README.md) for the IDE workflow.
 - **`content/`**: Clean, human-editable Markdown/HTML posts (`content/posts/`) and pages (`content/pages/`) with YAML frontmatter plus structured project metadata (`content/projects.yaml`).
 - **`templates/`**: HTML5 UP Dimension Jinja2 templates (`index.html`, `blog_index.html`, `post.html`, `404.html`, `feed.xml`, `sitemap.xml`).
 - **`assets/`**: HTML5 UP Dimension upstream assets (CC BY 3.0), custom styles/JS (`assets/custom/`), and deduplicated, web-optimized media (`assets/media/`).

@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck pytest test migrate build serve clean
+.PHONY: install lint format typecheck pytest test migrate cv build serve clean
 
 install:
 	uv sync
@@ -20,6 +20,9 @@ test: lint typecheck pytest
 
 migrate:
 	uv run sitebuilder migrate
+
+cv:
+	uv run sitebuilder build-cv
 
 build:
 	uv run sitebuilder build

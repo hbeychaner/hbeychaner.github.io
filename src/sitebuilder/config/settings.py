@@ -45,6 +45,14 @@ class MediaConfig(BaseModel):
     max_file_size_mb: int = Field(default=50, ge=1, le=100)
 
 
+class CvConfig(BaseModel):
+    """LaTeX CV compilation settings."""
+
+    cv_dir: Path = Path("cv")
+    root_tex: str = "resume.tex"
+    output_pdf: Path = Path("assets/custom/cv.pdf")
+
+
 class SiteBuilderConfig(BaseSettings):
     """Root configuration loaded from environment variables with SITEBUILDER_ prefix."""
 
@@ -57,6 +65,7 @@ class SiteBuilderConfig(BaseSettings):
     site: SiteIdentityConfig = Field(default_factory=SiteIdentityConfig)
     paths: PathsConfig = Field(default_factory=PathsConfig)
     media: MediaConfig = Field(default_factory=MediaConfig)
+    cv: CvConfig = Field(default_factory=CvConfig)
 
 
 @lru_cache(maxsize=1)

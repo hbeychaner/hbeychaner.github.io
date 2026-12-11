@@ -34,6 +34,10 @@ def _build_parser() -> argparse.ArgumentParser:
         "build",
         help="Render content/, projects.yaml, and Dimension templates into dist/.",
     )
+    subparsers.add_parser(
+        "build-cv",
+        help="Compile cv/resume.tex via xelatex or tectonic into assets/custom/cv.pdf.",
+    )
     return parser
 
 
@@ -65,8 +69,16 @@ def main(argv: list[str] | None = None) -> int:
         summary = container.renderer.build()
         print(
             f"Built static site in {summary.dist_dir}: "
-            f"{summary.post_count} posts, {summary.page_count} pages, "
-            f"{summary.project_count} projects."
+            f"{summary.post_count} posts ({summary.mapped_post_count} mapped), "
+            f"{summary.page_count} pages, {summary.project_count} projects."
+        )
+        return 0
+
+    if args.command == "build-cv":
+        result = container.cv_compiler.compile()
+        print(
+            f"Compiled CV using {result.compiler.value}: "
+            f"{result.source_tex} -> {result.output_pdf} ({result.size_bytes} bytes)."
         )
         return 0
 

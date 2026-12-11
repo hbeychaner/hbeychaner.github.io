@@ -14,6 +14,16 @@ planning/
 logs/
 *.zip
 
+# LaTeX build artifacts & private contact details
+cv/contact.tex
+cv/resume.pdf
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.fls
+cv/*.fdb_latexmk
+cv/*.synctex.gz
+
 # OS & editor files
 .DS_Store
 .vscode/

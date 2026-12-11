@@ -1,6 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,14 @@ jobs:
         run: uv sync
       - name: Run checks
         run: make test
+      - name: Compile LaTeX CV with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: resume.tex
+          working_directory: cv
+          compiler: xelatex
+      - name: Publish compiled CV PDF into site assets
+        run: cp cv/resume.pdf assets/custom/cv.pdf
       - name: Build static site
         run: make build
       - uses: actions/configure-pages@v5
