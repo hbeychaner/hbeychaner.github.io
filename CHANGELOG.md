@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Fixed typo (`istart` -> `isstart`) in `cv/awesome-cv.cls` `\makecvheader` boolean checks that caused Tectonic builds to fail when `\mobile` is omitted.
+
 ### Changed
 - Tagged `uwc-2012` (Bloomington, Indiana), `life-is-good` (Kuramai, Iwate, Japan), and `salvation-and-returning-heim` (Akureyri, Iceland), deleted `6737` and `rebirth` (131/131 posts now mapped with no General category).
 - Stripped legacy inline `style`/`color`/`bgcolor`/`face` attributes from 109 migrated posts and `ContentCleaner`, ensuring all blog post text inherits HTML5 UP Dimension's native typography.
