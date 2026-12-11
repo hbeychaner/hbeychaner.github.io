@@ -15,6 +15,7 @@ excerpt: I thought I was going to be able to get away with skipping a post about
   last three days in Bangkok, but of course a lot of nice things happened in that
   time and maybe it's best I write to inspire others. Lucy and…
 featured_image: /assets/media/2015/the-sweetest-thing/img_4257.webp
+location: null
 legacy_url: https://travelacorn.cz/the-sweetest-thing/
 draft: false
 ---
@@ -50,8 +51,8 @@ Sounds like (Southern Baptist) churches to me, all right... 
 We also talked a little about Japan since she'd been teaching there for a while, and then finished up as the wet season rain was finally starting to come out. Katie was going home that night to Ireland, so I wished her well on her trip and headed back to the hostel (because no one could figure out what I meant by "Golden Mountain" including the taxi drivers, and I had given up on finding it). There, I met up with Kiran and his girlfriend Emma from the UK, and they were just about to go there! What luck!</p>
 <p><a href="/assets/media/2015/the-sweetest-thing/img_1024.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1024.webp"/></a> 
 We caught a taxi to the Golden Mountain and I'm really glad I went. Kiran and Emma are hilarious and good fun, and the view from the mountain over Bangkok was incredible. As bells rang and gongs were sounded, with crowds of people walking around the pagoda with incense sticks and flowers, I was exactly back to where I had begun in this city, awestruck by its vastness and the ritual nature of its chaotic noise and movement, now with an appreciation for the culture and food and people.</p>
-<p><a href="/assets/media/2015/the-sweetest-thing/img_1025.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1025.webp"/></a> <span style="line-height: 28px;"> </span>
-<a href="/assets/media/2015/the-sweetest-thing/img_1034.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1034.webp"/></a>  <a href="/assets/media/2015/the-sweetest-thing/img_1037.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1037.webp"/></a> <span style="line-height: 28px;"> </span>
+<p><a href="/assets/media/2015/the-sweetest-thing/img_1025.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1025.webp"/></a> <span> </span>
+<a href="/assets/media/2015/the-sweetest-thing/img_1034.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1034.webp"/></a>  <a href="/assets/media/2015/the-sweetest-thing/img_1037.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1037.webp"/></a> <span> </span>
 <a href="/assets/media/2015/the-sweetest-thing/img_1032.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/the-sweetest-thing/img_1032.webp"/></a> The next morning, I said goodbye to the woman in the cafeteria-like area in the food market near our hostel. Ever since Joy took us there to get coconut pancake biscuit things, I'd been going every single morning with someone else from the hostel and buying a bag or two for breakfast. 
 "Today is my last day! I go to Japan now," I said. "Can I have five bags?"
 "Oh! Good... Travel!" she said. "I... Love... You!" 

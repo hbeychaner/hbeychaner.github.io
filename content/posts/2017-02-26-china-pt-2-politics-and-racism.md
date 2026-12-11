@@ -19,6 +19,7 @@ excerpt: To understand anything about China, you have to know a little bit about
   history. China occupies one of the longest continuously inhabited spaces on the
   planet, and currently has a population of nearly 1.4 billion…
 featured_image: /assets/media/2017/china-pt-2-politics-and-racism/img_3654.webp
+location: null
 legacy_url: https://travelacorn.cz/china-pt-2-politics-and-racism/
 draft: false
 ---
@@ -60,7 +61,7 @@ Rural China largely has not had experience with people of other races. For near
 <p><img class="aligncenter wp-image-8947 size-medium" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-2-politics-and-racism/img_6696.webp"/> <img alt="" class="aligncenter size-medium wp-image-8948" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-2-politics-and-racism/img_6697.webp"/> <img alt="" class="aligncenter size-medium wp-image-8945" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-2-politics-and-racism/img_6694.webp"/></p>
 <p>Been there. :(</p>
 <p><img alt="" class="aligncenter size-medium wp-image-8951" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-2-politics-and-racism/img_6700.webp"/> <img alt="" class="aligncenter size-medium wp-image-8949" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-2-politics-and-racism/img_6698.webp"/></p>
-<p style="text-align: left;">"I don't know how to survive if I came out." Just let that one sink in.</p>
-<p style="text-align: left;">There's a lot more that I could write about on civil unrest and racism in China, but I don't want to make this post too long. What I would encourage you to do is do some research of your own. The point of this post, honestly, is not to make China look bad. By learning how other countries process discrimination, I hope people living outside of China can look critically at their own belief system and try to understand how the politics and culture of particular areas affects your ability to empathize with people from a different economic, linguistic, or religious background. But if you choose to live in China for any period of time, these are the kinds of ideas you may be dealing with on a daily basis.</p>
+<p>"I don't know how to survive if I came out." Just let that one sink in.</p>
+<p>There's a lot more that I could write about on civil unrest and racism in China, but I don't want to make this post too long. What I would encourage you to do is do some research of your own. The point of this post, honestly, is not to make China look bad. By learning how other countries process discrimination, I hope people living outside of China can look critically at their own belief system and try to understand how the politics and culture of particular areas affects your ability to empathize with people from a different economic, linguistic, or religious background. But if you choose to live in China for any period of time, these are the kinds of ideas you may be dealing with on a daily basis.</p>
 <p> </p>
 <p>When writing this, my page wasn't blocked in China, but I feel like that might change soon...</p>

@@ -14,6 +14,7 @@ excerpt: Despite a lot of distaste for Chinese politics and the state of the env
   I have to point out that the people are very hospitable and friendly, even if sometimes
   it comes across as creepy to someone with a…
 featured_image: /assets/media/2017/china-pt-5-friends-and-hospitality/img_4485.webp
+location: null
 legacy_url: https://travelacorn.cz/china-pt-5-friends-and-hospitality/
 draft: false
 ---
@@ -80,12 +81,12 @@ Over the next few months I spent a lot of time with them and many of the interna
 Incidentally on Christmas while preparing for guests, I discovered a bat in my curtains. He wasn't moving and didn't look like he was going to hurt anything, so I left him in the curtains and hoped he wouldn't wake up while people were in my flat. Of course, he did wake up and Vlad the Christmas bat began flying frantically around our heads while we were piled in my living room watching "Love, Actually." He left shortly after through the front door.
  
 <img alt="" class="size-medium wp-image-8825 alignleft" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-5-friends-and-hospitality/img_4196.webp"/>
-<p><iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2F10154794109983396%2F&amp;show_text=0&amp;width=400" style="border: none; overflow: hidden;" width="400"></iframe></p>
+<p><iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2F10154794109983396%2F&amp;show_text=0&amp;width=400" width="400"></iframe></p>
  
  
 After my first two months in China, I was working 7 days a week to try and keep my mind off how much I hated my life. In addition to picking up extra classes at the university for free (since the upperclassmen didn't have a native English speaker for their oral English class), I started working at an English institute in the city 3 or 4 days a week, picked up private lessons for two seven year-olds and a five year old, and taught Spanish 6 days a week to a 5 year-old girl who already spoke fluent Mandarin and American English.
  
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="315" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154866142188396%2F%3Ftype%3D3&amp;show_text=0&amp;width=560" style="border: none; overflow: hidden;" width="560"></iframe>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="315" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154866142188396%2F%3Ftype%3D3&amp;show_text=0&amp;width=560" width="560"></iframe>
  
  
 If not for the constant work and occasional party with my foreign friends, I don't know that I would have made it through my time in China.
@@ -111,7 +112,7 @@ When classes had finally ended and I had just a few days left in Nanchang, we to
  
 <img class="aligncenter wp-image-8842 size-full" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-5-friends-and-hospitality/img_4996.webp"/>
  
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="315" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154858153498396%2F%3Ftype%3D3&amp;show_text=0&amp;width=560" style="border: none; overflow: hidden;" width="560"></iframe>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="315" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154858153498396%2F%3Ftype%3D3&amp;show_text=0&amp;width=560" width="560"></iframe>
  
  
 Her father was uncomfortable with a boy staying there, so he got me a really nice hotel room where there was hot water, HEATING, and a soft bed (the bed in my flat was rock hard). We walked around the whole city, went shopping, took a tuk tuk to her flat and spent time with her parents and baby brother, and then took to the streets to find good food.

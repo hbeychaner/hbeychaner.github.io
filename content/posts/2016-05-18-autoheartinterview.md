@@ -14,6 +14,7 @@ excerpt: Photo taken from Autoheart's Facebook page. Last March, I had the oppor
   to speak with Barney JC, member of the London-based music group Autoheart, alongside
   singer Jody Gadsden and piano man Simon Neilson. At the…
 featured_image: /assets/media/2016/autoheartinterview/12072634_1066334760065534_8666909190394972710_n.webp
+location: null
 legacy_url: https://travelacorn.cz/autoheartinterview/
 draft: false
 ---
@@ -35,7 +36,7 @@ We went through so many different scenarios until we had an exact way of doing i
 <p><strong>That would have been my first question, I haven't seen anything come out like nothing on the Facebook or website new since October, basically. So you guys have been working on a new album, then.</strong></p>
 <p>Yeah, yeah!</p>
 <p><strong>Or since the release of the EP.</strong>
-</p><p style="text-align: right;"><em><span style="color: #003300;">Autoheart released an EP on May 30, 2014, which included demos of some of the songs from the first album, as well as songs which hadn't been released before. The difference between the EP and their debut album, Punch, is striking; it's an unmistakable sign of the band's range of musical talent and ability to evolve. To listen to or purchase the EP, you can visit their webpage <a href="http://www.autoheartmusic.com/">here</a>.</span></em></p>
+</p><p><em><span>Autoheart released an EP on May 30, 2014, which included demos of some of the songs from the first album, as well as songs which hadn't been released before. The difference between the EP and their debut album, Punch, is striking; it's an unmistakable sign of the band's range of musical talent and ability to evolve. To listen to or purchase the EP, you can visit their webpage <a href="http://www.autoheartmusic.com/">here</a>.</span></em></p>
 Yeah, because at the end of last year we did the demo and we just had all these bits we wanted to get out. But we started writing, we've basically finished writing this album. And we're doing that in rehearsal for the last gigs. We've realized that the way we want to record it and the sounds we want to go for are very different from anything we've done before. So I'm not playing guitar at all really.
 
 <p><strong>Oh, really?</strong></p>

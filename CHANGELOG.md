@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- Tagged `uwc-2012` (Bloomington, Indiana), `life-is-good` (Kuramai, Iwate, Japan), and `salvation-and-returning-heim` (Akureyri, Iceland), deleted `6737` and `rebirth` (131/131 posts now mapped with no General category).
+- Stripped legacy inline `style`/`color`/`bgcolor`/`face` attributes from 109 migrated posts and `ContentCleaner`, ensuring all blog post text inherits HTML5 UP Dimension's native typography.
 - Organized `/blog/` into collapsible native `<details>` expanders with a toggle between **Continent › Country** and **By Year** (plus Expand/Collapse all and auto-expansion on search or map pin selection).
 - Replaced Dimension modal popups with dedicated full pages (`/projects/`, `/cv/`, `/about/`) while preserving the Dimension landing hub on `/`.
 - Switched Leaflet world map tiles from CartoDB to API-key-free OpenStreetMap tiles with CSS dark-mode styling.

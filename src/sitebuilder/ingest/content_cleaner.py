@@ -36,6 +36,13 @@ class ContentCleaner:
         for comment in soup.find_all(string=lambda s: isinstance(s, Comment)):
             comment.extract()
 
+        # Strip legacy Blogger/WordPress inline colors and font overrides so template CSS governs.
+        for tag in soup.find_all(True):
+            if not isinstance(tag, Tag):
+                continue
+            for attr in ("style", "color", "bgcolor", "face", "align"):
+                tag.attrs.pop(attr, None)
+
         for img in soup.find_all("img"):
             if not isinstance(img, Tag):
                 continue

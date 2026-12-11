@@ -6,11 +6,15 @@ published_at: '2015-08-13T16:35:53Z'
 author: acorn
 categories:
 - travel
-tags: []
+tags:
+- japan
+- iwate
+- kuramai
 excerpt: My week in Karumai has been fantastic and fascinating beyond compare. Now
   I was finally doing what I loved-- staying with locals not in a capital city but
   in a place that was more analogous to the small city life I've…
 featured_image: /assets/media/2015/life-is-good/img_1166.webp
+location: null
 legacy_url: https://travelacorn.cz/life-is-good/
 draft: false
 ---

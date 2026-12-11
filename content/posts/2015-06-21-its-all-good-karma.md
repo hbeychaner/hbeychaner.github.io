@@ -15,6 +15,7 @@ excerpt: Patrick came to hang out with us at the hostel for dinner since it was 
   last night there before heading south. That was also the night Angie, Nick, and
   Aiden made it back to Chiang Mai and made a convincing case to…
 featured_image: /assets/media/2015/its-all-good-karma/img_0706.webp
+location: null
 legacy_url: https://travelacorn.cz/its-all-good-karma/
 draft: false
 ---
@@ -25,7 +26,7 @@ Once again I found myself at "Zoe in Yellow," a mixed club where both locals and
 <p>I can't say that about the next morning.
 Note to everyone: do not drink the cheap whiskey in Thailand unless you really, really hate yourself. It tastes like rubbing alcohol that's been filtered through mud and the hangover you get might as well be Ebola and hepatitis and is probably the only quantifiable incarnation of bad karma.
 Despite feeling terrible right up until 5pm (that seems to be the magic hour for hangover cure in my life), I made it to something I'd be excited about for the whole trip: the monk chats. Several temples in Chiang Mai host what are known as Monk Chats on different days of the week. During certain hours, depending on the temple, you can sit down at a table with Thai monks who wish to practice speaking English, and in return, you get to learn about their lives and culture. After walking around Wat Chedi Luang's impressive old stone pagoda, I sat down at a bench on the side of the Mahamakut Buddhist University.</p>
-<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0696.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0696.jpg"/></a> <span style="line-height: 28px;"> </span>
+<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0696.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0696.jpg"/></a> <span> </span>
 <a href="/assets/media/2015/its-all-good-karma/img_0694.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/its-all-good-karma/img_0694.webp"/></a>  <a href="https://travelacorn.cz/wp-content/uploads/IMG_0695.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0695.jpg"/></a></p>
 <p>Across from us, there was a huge building from which the sound of a hundred monks chanting in unison was droning out. I sat in a group of six monks, and sadly I don't remember their names at all...
 Only one of them was confident enough to speak openly. The rest were still in the process of learning the basics, so I often had to repeat what I was saying or do some charades so they would understand me. But here's what I learned:
@@ -60,7 +61,7 @@ New to the team were: Stephanie, a tall blonde from New Zealand with short hair 
 <p><a href="/assets/media/2015/its-all-good-karma/img_0699.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/its-all-good-karma/img_0699.webp"/></a></p>
 <p>We ended up at the cabaret around 10 and managed to get the shittiest seats possible, but the show was amazing anyway. Coming from small town Missouri, it's not every day I get to see a full scale, professional drag show.
 At one point, one of the performers brought Jan up to the stage for the duration of a song and he came back with lipstick all over his face.</p>
-<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0698.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0698.jpg"/></a> <span style="line-height: 28px;"> </span>
+<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0698.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0698.jpg"/></a> <span> </span>
 <a href="https://travelacorn.cz/wp-content/uploads/IMG_0703.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0703.jpg"/></a>  <a href="https://travelacorn.cz/wp-content/uploads/IMG_0697.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0697.jpg"/></a></p>
 <p>One of the girls and I needed to pee so we went earthing for the bathroom, which charged 30 baht in coin only.
 "That's a terrible, terrible thing," I said.
@@ -76,7 +77,7 @@ I used to think I had dignity and that dignity was important. It's not. We both 
 "Yessssss, piss buddies!" *high five*
 I seriously hope future employers don't read this post.
 After the show we went for more drinks at a rock music bar where there was a live band playing, complete with 80s rock hair and a shirtless, angry-looking lead singer, dancing crazy with locals and tourists alike until heading back to the hostel.</p>
-<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0713.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0713.jpg"/></a> <span style="line-height: 28px;"> </span>
+<p><a href="https://travelacorn.cz/wp-content/uploads/IMG_0713.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0713.jpg"/></a> <span> </span>
 <a href="/assets/media/2015/its-all-good-karma/img_0712.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/its-all-good-karma/img_0712.webp"/></a> 
 Normally, this is where my night would end. But because everyone I was with was so cool, we played Disney music playlists off YouTube for another hour, likely keeping everyone else up in the hostel and singing all our cares away to the tune of Hakuna Matata and Under the Sea. I tried to go to bed once and got down to my underwear, but I heard "Colors of the Wind" come on and had to join the party again.</p>
 <p><a href="/assets/media/2015/its-all-good-karma/img_0714.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/its-all-good-karma/img_0714.webp"/></a></p>

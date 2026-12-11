@@ -14,6 +14,7 @@ excerpt: First, let me preface all of this by saying that an entire country is n
   defined by one city; neither is China mono-cultural or monolingual, despite what
   Chinese government entities might have you believe. I do not, in…
 featured_image: /assets/media/2017/china-pt-1-accommodations/img_3042.webp
+location: null
 legacy_url: https://travelacorn.cz/china-pt-1-accommodations/
 draft: false
 ---
@@ -35,11 +36,11 @@ draft: false
 <p class="wp-caption-text">The post-apocalyptic gym</p>
 A couple days after moving in, it became apparent I was sharing the apartment with critter friends straight out of a Lovecraft novel and that there wasn't much I could do to get rid of them. My least favorite, though, was the huntsman spider that just wanted a friend to hang out with in my bathroom:
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154564159128396%2F%3Ftype%3D3&amp;show_text=0&amp;width=400" style="border: none; overflow: hidden;" width="400"></iframe>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154564159128396%2F%3Ftype%3D3&amp;show_text=0&amp;width=400" width="400"></iframe>
 <a href="/assets/media/2017/china-pt-1-accommodations/img_3309.webp"><img alt="" class="alignnone size-full wp-image-8918" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-1-accommodations/img_3309.webp"/></a>
 What didn't bother me at all were the Disco Innocuous Lizard Friends (DILFs, if you will) that danced around my flat, probably eating bugs and generally lightening the mood while I slaved over lesson plans at my desk.
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154564158988396%2F%3Ftype%3D3&amp;show_text=0&amp;width=400" style="border: none; overflow: hidden;" width="400"></iframe>
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" scrolling="no" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Ffenrisulfrinn%2Fvideos%2Fvb.561253395%2F10154564158988396%2F%3Ftype%3D3&amp;show_text=0&amp;width=400" width="400"></iframe>
 <p>At one point, I had international friends from another university come over for Christmas and while cleaning up the flat to get it ready for a party, I discovered Vlad the Chinese Christmas bat hanging out in my curtains. He looked harmless, so I left him there. That was until he woke up around midnight in the middle of Love Actually and started flying frantically in circles above us. Some of my friends went to hide in my room until Vlad found his way out my front door and into the hall. I secretly hoped he would go downstairs to bother Steve.</p>
 <p><img class="wp-image-8825 size-medium" decoding="async" loading="lazy" src="/assets/media/2017/china-pt-1-accommodations/img_4196.webp"/>
 </p><p class="wp-caption-text">BAT IZ CUTE</p>

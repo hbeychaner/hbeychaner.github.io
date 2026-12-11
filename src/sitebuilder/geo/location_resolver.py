@@ -73,6 +73,13 @@ _GAZETTEER: tuple[PlaceEntry, ...] = (
         aliases=("las vegas", "vegas"),
     ),
     PlaceEntry(
+        label="Bloomington, USA",
+        country="United States",
+        latitude=39.1653,
+        longitude=-86.5264,
+        aliases=("bloomington", "indiana"),
+    ),
+    PlaceEntry(
         label="Kirksville, USA",
         country="United States",
         latitude=40.1948,
@@ -291,6 +298,13 @@ _GAZETTEER: tuple[PlaceEntry, ...] = (
         latitude=31.2304,
         longitude=121.4737,
         aliases=("shanghai",),
+    ),
+    PlaceEntry(
+        label="Kuramai, Japan",
+        country="Japan",
+        latitude=39.7020,
+        longitude=141.1545,
+        aliases=("kuramai", "iwate", "arumai"),
     ),
     PlaceEntry(
         label="Morioka, Japan",

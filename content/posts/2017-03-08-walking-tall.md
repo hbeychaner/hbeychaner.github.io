@@ -18,13 +18,14 @@ excerpt: On Monday, January 30, I landed at JFK ready to visit a friend whom I h
   seen in several years. Like me, she's from Missouri originally and went to Truman
   State University. Unlike me, she transferred out…
 featured_image: /assets/media/2017/walking-tall/76756_465227103395_4778378_n.webp
+location: null
 legacy_url: https://travelacorn.cz/walking-tall/
 draft: false
 ---
 
 <p>On Monday, January 30, I landed at JFK ready to visit a friend whom I hadn't seen in several years. Like me, she's from Missouri originally and went to Truman State University. Unlike me, she transferred out, translocated to New York City, and transitioned from "Mitchell" to Michelle.</p>
 <p><img alt="" class="size-medium wp-image-8761 alignright" decoding="async" loading="lazy" src="/assets/media/2017/walking-tall/76756_465227103395_4778378_n.webp"/>
-</p><p style="text-align: left;">As it turns out, Missouri is not the friendliest place for LGBT people, and is especially unkind to the T, in comparison to the liberal Mecca that is NYC. I'd first met Michelle though a mutual friend, and while she was doing drag shows in Missouri as "NoNitta Wig" (she grew her own hair out).</p>
+</p><p>As it turns out, Missouri is not the friendliest place for LGBT people, and is especially unkind to the T, in comparison to the liberal Mecca that is NYC. I'd first met Michelle though a mutual friend, and while she was doing drag shows in Missouri as "NoNitta Wig" (she grew her own hair out).</p>
 Even then, she had celebrity status among the queers of northeastern Missouri. I've followed Michelle for years now on social media as a bulk of our political values overlap, and I have to say that hers is a powerful story: small town girl throws a middle finger to the status quo and leaves the Midwest for the Big Apple to make it on her own, and then thrives? Yeah, I can get into that.
 
 <p>I'd been to New York briefly once before (link <a href="https://travelacorn.cz/travel/on-the-road-again/">here</a>), but this time I had a proper two full days to stay and learn something about life in the big city. The first thing you notice about New York when you exit the airport is how huge the buildings are. Taking the train into Brooklyn, there's a stretch of the rail from which you can see a huge portion of the skyline; twinkling lights above the water, the buzz of several million people flying vertically in elevators and zipping between blocks in taxi cabs, trains, and food trucks. When you look at New York for a distance, you see it's pulse and the course of its veins.

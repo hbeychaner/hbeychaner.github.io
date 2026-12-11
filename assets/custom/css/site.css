@@ -327,7 +327,24 @@ details[open] > .archive-summary .archive-summary-title::before {
 .post-content {
     font-size: 1rem;
     line-height: 1.8;
-    color: rgba(255, 255, 255, 0.9);
+    color: inherit;
+}
+
+.post-content p,
+.post-content div,
+.post-content span,
+.post-content li,
+.post-content blockquote,
+.post-content font,
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content strong,
+.post-content em {
+    color: inherit !important;
+    background-color: transparent !important;
+    font-family: inherit !important;
 }
 
 .post-content img {

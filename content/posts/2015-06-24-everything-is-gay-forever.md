@@ -17,6 +17,7 @@ excerpt: By the time I was back in Bangkok, I was ecstatic to see Joy again. Not
   was she there, but she said, "If you stay a couple day extra, Tor is coming back!"
   Yessssss. I'm writing this post quite long after the fact…
 featured_image: /assets/media/2015/everything-is-gay-forever/img_0633.webp
+location: null
 legacy_url: https://travelacorn.cz/everything-is-gay-forever/
 draft: false
 ---
@@ -25,10 +26,10 @@ draft: false
 <p><a href="https://travelacorn.cz/wp-content/uploads/IMG_3674.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_3674.jpg"/></a>
 Yessssss.</p>
 <p>I'm writing this post quite long after the fact of it happening, and I didn't really see anything new aside from some movies. However, I made some really good friends and I miss them all dearly already.
-<a href="/assets/media/2015/everything-is-gay-forever/img_0633.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/everything-is-gay-forever/img_0633.webp"/></a><span style="line-height: 28px;"> </span><span style="line-height: 28px;"> </span>
-<a href="https://travelacorn.cz/wp-content/uploads/IMG_0637.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0637.jpg"/></a><span style="line-height: 28px;"> </span><span style="line-height: 28px;"> </span>
-<a href="https://travelacorn.cz/wp-content/uploads/IMG_0636.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0636.jpg"/></a><span style="line-height: 28px;"> </span><span style="line-height: 28px;"> </span>
-<a href="https://travelacorn.cz/wp-content/uploads/IMG_0634.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0634.jpg"/></a><span style="line-height: 28px;"> </span>First, there's Ricarda (no one could get her name right) from Germany. At first she seemed very shy, until Joy started talking about my life story (which she now knows by heart). After that, she said, "Can I ask you a personal question?"</p>
+<a href="/assets/media/2015/everything-is-gay-forever/img_0633.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/everything-is-gay-forever/img_0633.webp"/></a><span> </span><span> </span>
+<a href="https://travelacorn.cz/wp-content/uploads/IMG_0637.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0637.jpg"/></a><span> </span><span> </span>
+<a href="https://travelacorn.cz/wp-content/uploads/IMG_0636.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0636.jpg"/></a><span> </span><span> </span>
+<a href="https://travelacorn.cz/wp-content/uploads/IMG_0634.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_0634.jpg"/></a><span> </span>First, there's Ricarda (no one could get her name right) from Germany. At first she seemed very shy, until Joy started talking about my life story (which she now knows by heart). After that, she said, "Can I ask you a personal question?"</p>
 <p><a href="https://travelacorn.cz/wp-content/uploads/IMG_3553.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_3553.jpg"/></a>
 "Sure. I'm an open book."</p>
 <p>"What was it like with your family when you came out?" I told her the story in the most condensed way possible. It happened. It sucked. I'm over it. Everything is gay forever.</p>
@@ -71,7 +72,7 @@ She quickly formed an important part of my new traveler group which consisted of
 <p>Inside, the club was absolutely packed. It was difficult to move, but never difficult to get drinks. For the most part we stuck together as a trio. At one point, a man started to approach Joe, who was thrashing about with the rest of us to campy club music. Seeing this, he immediately latched onto me like he was about to be knifed and went, "Sorry, I'm here with my boyfriend!" to which I added, "Sorry, he's tall so you have to believe him."</p>
 <p><a href="https://travelacorn.cz/wp-content/uploads/IMG_3632.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_3632.jpg"/></a>
 <a href="https://travelacorn.cz/wp-content/uploads/IMG_3629.jpg"><img alt="" data-broken-media="true" decoding="async" loading="lazy" src="https://travelacorn.cz/wp-content/uploads/IMG_3629.jpg"/></a>
-<span style="line-height: 24px;">I think I may have had a little too much.</span>We didn't stop until the club was closing, and it was at that point that I lost the other two. They had made it home in a taxi, but I was walking drunkenly down the street and into a restaurant where I could use a restroom. For the first time ever in my life, I was starting to feel <em>actually sick </em>while drunk.</p>
+<span>I think I may have had a little too much.</span>We didn't stop until the club was closing, and it was at that point that I lost the other two. They had made it home in a taxi, but I was walking drunkenly down the street and into a restaurant where I could use a restroom. For the first time ever in my life, I was starting to feel <em>actually sick </em>while drunk.</p>
 <p>The mayhem continued. I called my ex.</p>
 <p>"Hello?"</p>
 <p>"Hellloooo, I'm so sorry I'm calling. I'm drunk. I don't like it. I don't feel good. I <em>miss you</em>."</p>

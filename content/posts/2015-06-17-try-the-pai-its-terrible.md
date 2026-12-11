@@ -16,6 +16,7 @@ excerpt: A lot of other travelers had been raving about Pai to us for several da
   "It's just so peaceful!" "It's beautiful!" "It's just a hippy little town in the
   middle of nowhere!" After having been in the city for a bit too…
 featured_image: /assets/media/2015/try-the-pai-its-terrible/img_2807.webp
+location: null
 legacy_url: https://travelacorn.cz/try-the-pai-its-terrible/
 draft: false
 ---
@@ -85,8 +86,8 @@ Or hanging out in the bars with all the western folk:</p>
 <p><a href="/assets/media/2015/try-the-pai-its-terrible/img_2874.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_2874.webp"/></a>  <figure class="post-figure"><a href="/assets/media/2015/try-the-pai-its-terrible/img_2880.webp"><img alt="" class="size-custom" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_2880.webp" title=""/></a><figcaption>Left to right: Muscles (Kal), Rose, me</figcaption></figure></p>
 <p><a href="/assets/media/2015/try-the-pai-its-terrible/img_2894.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_2894.webp"/></a>  At one point, we added Kal (otherwise known as 'Muscles') from Scotland and Jan (aka 'Germany') to our group and sat in the streets, calling to people to pose for Jan's camera.</p>
 <p><a href="/assets/media/2015/try-the-pai-its-terrible/img_7595.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7595.webp"/></a>  
-<a href="/assets/media/2015/try-the-pai-its-terrible/img_7597.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7597.webp"/></a> <span style="line-height: 28px;"> </span>
-<a href="/assets/media/2015/try-the-pai-its-terrible/img_7587.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7587.webp"/></a><span style="line-height: 28px;"> </span> On the way back, I got one of four tattoos I'd planned on getting for over a year. 
+<a href="/assets/media/2015/try-the-pai-its-terrible/img_7597.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7597.webp"/></a> <span> </span>
+<a href="/assets/media/2015/try-the-pai-its-terrible/img_7587.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7587.webp"/></a><span> </span> On the way back, I got one of four tattoos I'd planned on getting for over a year. 
 It was sort of spur of the moment. Rose made a joke about getting a tattoo as we were walking back to our hostel, and I decided to do it. Some Chinese women inside helped me pick out a "cool" looking version of the tattoo (because it's in Chinese script), and that was it. It cost only $44, and Kal, Rose, and Brittany kept me company while a fluffy guy with tattoos all over his body who was just sitting outside on the porch smoking a cigarette washed his hands, opened his equipment box and went to work on me. I don't handle pain well, so I told Brittany to just keep talking at me and not expect responses. 
 She did brilliantly. She gave me several topics to choose from, so we talked about nerdy things like pairings and Harry Potter, and she literally didn't stop talking the whole time it was being done. I was sweating from pain and breathing irregularly, but it came out perfectly.</p>
 <p><a href="/assets/media/2015/try-the-pai-its-terrible/img_3190.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_3190.webp"/></a> 
@@ -98,5 +99,5 @@ The meaning of the tattoo is "earth," and the reason I got it is to symbolize my
 <p>Ahem.
 Pai rubbed me the wrong way.</p>
 <p>On my last night there, I went with a new group of people including Jan to see the sunset from the white Buddha statue.</p>
-<p><a href="/assets/media/2015/try-the-pai-its-terrible/img_7559.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7559.webp"/></a> <span style="line-height: 28px;"> </span>
+<p><a href="/assets/media/2015/try-the-pai-its-terrible/img_7559.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7559.webp"/></a> <span> </span>
 <a href="/assets/media/2015/try-the-pai-its-terrible/img_7557.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7557.webp"/></a>  <a href="/assets/media/2015/try-the-pai-its-terrible/img_7565.webp"><img alt="" decoding="async" loading="lazy" src="/assets/media/2015/try-the-pai-its-terrible/img_7565.webp"/></a> Jan and Rose would be coming back to Chiang Mai the next day, and it was with much gusto that I left. Angie and the other Sons of Chiang Mai would be following in just a couple short days.</p>
