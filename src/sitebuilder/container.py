@@ -3,6 +3,7 @@
 from sitebuilder.config import SiteBuilderConfig, get_config
 from sitebuilder.ingest import ContentCleaner, ContentStore, WxrParser
 from sitebuilder.media import ImageOptimizer, MigrationService
+from sitebuilder.render import ProjectLoader, SiteRenderer
 
 
 class Container:
@@ -14,10 +15,16 @@ class Container:
         self.cleaner = ContentCleaner()
         self.store = ContentStore(self.config.paths.content_dir)
         self.optimizer = ImageOptimizer(self.config.media)
+        self.project_loader = ProjectLoader()
         self.migration_service = MigrationService(
             config=self.config,
             parser=self.parser,
             cleaner=self.cleaner,
             store=self.store,
             optimizer=self.optimizer,
+        )
+        self.renderer = SiteRenderer(
+            config=self.config,
+            store=self.store,
+            project_loader=self.project_loader,
         )

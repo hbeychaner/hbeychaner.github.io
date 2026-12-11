@@ -29,6 +29,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default=Path("data/media_audit_report.json"),
         help="Output path for the JSON media audit report.",
     )
+
+    subparsers.add_parser(
+        "build",
+        help="Render content/, projects.yaml, and Dimension templates into dist/.",
+    )
     return parser
 
 
@@ -53,6 +58,15 @@ def main(argv: list[str] | None = None) -> int:
             f"mirrored_external={report.mirrored_external_count}, "
             f"broken_local={report.broken_local_count}, "
             f"broken_external={report.broken_external_count}."
+        )
+        return 0
+
+    if args.command == "build":
+        summary = container.renderer.build()
+        print(
+            f"Built static site in {summary.dist_dir}: "
+            f"{summary.post_count} posts, {summary.page_count} pages, "
+            f"{summary.project_count} projects."
         )
         return 0
 

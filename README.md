@@ -5,17 +5,20 @@ Personal hub for **Harold Eychaner**, hosting the restored **Travel Acorn** blog
 ## Architecture
 
 - **`src/sitebuilder/`**: Object-oriented Python 3.13 migration, media deduplication/optimization, link auditing, and static site generation pipeline using Pydantic v2 models, `pydantic-settings`, and constructor dependency injection.
-- **`content/`** *(upcoming)*: Clean, human-editable Markdown posts/pages with YAML frontmatter and structured project metadata.
-- **`templates/`** *(upcoming)*: HTML5 UP Dimension Jinja2 templates and assets.
-- **`assets/`** *(upcoming)*: Deduplicated, web-optimized media (WebP).
-- **`data/`** *(gitignored)*: Raw WordPress WXR XML and media library exports.
-- **`dist/`** *(gitignored)*: Built static site deployed automatically to GitHub Pages via GitHub Actions.
+- **`content/`**: Clean, human-editable Markdown/HTML posts (`content/posts/`) and pages (`content/pages/`) with YAML frontmatter plus structured project metadata (`content/projects.yaml`).
+- **`templates/`**: HTML5 UP Dimension Jinja2 templates (`index.html`, `blog_index.html`, `post.html`, `404.html`, `feed.xml`, `sitemap.xml`).
+- **`assets/`**: HTML5 UP Dimension upstream assets (CC BY 3.0), custom styles/JS (`assets/custom/`), and deduplicated, web-optimized media (`assets/media/`).
+- **`data/`** *(gitignored)*: Raw WordPress WXR XML, media library exports, and `media_audit_report.json`.
+- **`dist/`** *(gitignored)*: Built static site deployed to GitHub Pages via GitHub Actions.
 
 ## Development Setup
 
 ```bash
 uv sync
 make test
+make migrate   # Re-run WordPress WXR + media migration from data/raw/
+make build     # Render dist/
+make serve     # Preview locally at http://localhost:8000
 ```
 
 `make test` runs Ruff lint & format checks, Pyright strict type checking, and Pytest with Pydantic v2 deprecation warnings promoted to errors.

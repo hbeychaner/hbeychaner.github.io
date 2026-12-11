@@ -1,0 +1,269 @@
+/* Custom Dimension extensions for Personal Hub, Projects, Blog Archive, and Post Reader */
+
+.hub-intro-note {
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.project-card,
+.post-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover,
+.post-card:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.project-card {
+    padding: 1.25rem;
+}
+
+.project-card h3,
+.post-card h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+    letter-spacing: 0.14rem;
+}
+
+.project-tagline {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 0.75rem;
+}
+
+.project-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 0.85rem;
+    flex: 1;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+}
+
+.chip {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.post-card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.post-card-body {
+    padding: 1rem 1.15rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.post-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 0.45rem;
+}
+
+.post-excerpt {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.75rem;
+    flex: 1;
+}
+
+.post-card-link {
+    border-bottom: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14rem;
+    text-transform: uppercase;
+}
+
+/* Standalone Archive & Post Reader Shell (Dimension Glassmorphic Theme) */
+.page-shell {
+    position: relative;
+    z-index: 3;
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+}
+
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.top-nav-brand {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.22rem;
+    text-transform: uppercase;
+    border-bottom: none;
+}
+
+.top-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.top-nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+    border-bottom: none;
+}
+
+.glass-panel {
+    background-color: rgba(27, 31, 34, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    padding: 2.5rem 2.25rem;
+}
+
+@media screen and (max-width: 736px) {
+    .glass-panel {
+        padding: 1.5rem 1.15rem;
+    }
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1.75rem;
+}
+
+@media screen and (max-width: 736px) {
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+.filter-status {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 1rem;
+}
+
+/* Post Reader Typography & Media */
+.post-hero {
+    width: 100%;
+    max-height: 28rem;
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 1.25rem 0 1.75rem;
+    display: block;
+}
+
+.post-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+    margin: 1.25rem auto;
+}
+
+.post-content img[data-broken-media="true"] {
+    border: 1px dashed rgba(255, 120, 120, 0.65);
+    padding: 0.75rem;
+    background: rgba(120, 20, 20, 0.25);
+}
+
+.post-figure {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.post-figure figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.68);
+    margin-top: 0.5rem;
+}
+
+.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1.5rem 0;
+}
+
+.video-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 4px;
+}
+
+.post-video video {
+    width: 100%;
+    max-height: 34rem;
+    border-radius: 4px;
+    background: #000;
+}
+
+.post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.post-nav-next {
+    text-align: right;
+}
+
+.cv-frame {
+    font-size: 0.94rem;
+    line-height: 1.7;
+}

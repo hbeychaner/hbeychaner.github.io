@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- HTML5 UP Dimension templates (`templates/`), custom styles & client-side blog archive filter (`assets/custom/`), `SiteRenderer` & `ProjectLoader` (`src/sitebuilder/render/`), `sitebuilder build` CLI command, and renderer unit tests (`tests/test_render.py`).
+- Migrated 133 Travel Acorn blog posts and 5 pages to `content/`, deduplicated/optimized media to WebP under `assets/media/`, and added `content/projects.yaml` (Ubi, CongressTracker, Czech Grocery Tracking, CV).
 - Media deduplication catalog (`MediaCatalog`), Pillow WebP optimizer (`ImageOptimizer`), end-to-end WordPress `MigrationService`, DI `Container`, CLI (`sitebuilder migrate`), and unit tests (`tests/test_media.py`).
 - Domain enums and Pydantic v2 models (`src/sitebuilder/domain/`) for WXR exports, normalized content documents, media resolution, audit reports, and project catalogs.
 - WordPress WXR 1.2 parser (`WxrParser`), shortcode/HTML cleaner (`ContentCleaner`), YAML-frontmatter content store (`ContentStore`), and unit tests (`tests/test_ingest.py`).

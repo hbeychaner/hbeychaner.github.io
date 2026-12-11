@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck pytest test clean
+.PHONY: install lint format typecheck pytest test migrate build serve clean
 
 install:
 	uv sync
@@ -17,6 +17,15 @@ pytest:
 	uv run pytest -q -W error::pydantic.PydanticDeprecatedSince20
 
 test: lint typecheck pytest
+
+migrate:
+	uv run sitebuilder migrate
+
+build:
+	uv run sitebuilder build
+
+serve:
+	python3 -m http.server 8000 --directory dist
 
 clean:
 	rm -rf dist/ .pytest_cache/ .ruff_cache/

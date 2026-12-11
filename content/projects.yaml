@@ -1,0 +1,72 @@
+projects:
+  - slug: ubi
+    name: Ubi
+    tagline: Linguist-centric language-learning & proficiency-maintenance platform
+    description: >-
+      A rigorous, accessible multi-language learning platform calibrated to official
+      institute standards (CEFR / ÚJOP CCE, DELE, DELF, Norskprøven, JLPT, HSK 3.0),
+      combining explicit grammar guides, morphological paradigms, FSRS spaced repetition,
+      Azure Neural TTS & pronunciation assessment, and a live AI oral examiner.
+    status: active
+    tech_stack:
+      - Python 3.13
+      - FastAPI
+      - Angular
+      - PostgreSQL
+      - Redis
+      - Azure Speech
+    highlights:
+      - Official standard calibration across 7 languages (Japanese, Czech, Norwegian, Spanish, French, Chinese, German)
+      - Server-authoritative assessment with FSRS scheduling and 4-skill cumulative practice
+      - Live AI Oral Examiner with real-time pronunciation scoring and rubric grading
+
+  - slug: congress-tracker
+    name: CongressTracker
+    tagline: U.S. Congressional data ingestion, legislative tracking, and analytics
+    description: >-
+      End-to-end data platform and Python SDK (pycongress) for ingesting, indexing, and
+      analyzing U.S. Congressional bills, votes, members, and legislative activity from
+      the Congress.gov API and Voteview datasets.
+    status: active
+    repo_url: https://github.com/hbeychaner/usa-congress-monitor
+    tech_stack:
+      - Python 3.13
+      - Pydantic v2
+      - SQLAlchemy
+      - FastAPI
+      - Elasticsearch
+    highlights:
+      - Typed Python SDK (pycongress) wrapping the official Congress.gov API
+      - Structured ingestion pipelines for roll-call votes, sponsorships, and legislative timelines
+      - Searchable legislative analytics and member voting-record comparisons
+
+  - slug: czech-grocery-tracking
+    name: Czech Grocery Tracking
+    tagline: Price tracking and meal/grocery planning for Czech supermarkets
+    description: >-
+      Automated grocery price tracker and shopping planner tailored to Czech retailers,
+      comparing weekly discounts, unit prices, and staple basket costs over time.
+    status: active
+    repo_url: https://github.com/hbeychaner/grocery_planner
+    tech_stack:
+      - Python 3.13
+      - Pydantic
+      - Data Pipelines
+    highlights:
+      - Tracks staple prices and promotional cycles across Czech grocery chains
+      - Optimizes weekly shopping lists by unit cost and nutritional targets
+
+  - slug: cv
+    name: Curriculum Vitae
+    tagline: Computational linguistics, NLP, and full-stack software engineering
+    description: >-
+      Academic and engineering background spanning computational linguistics, natural
+      language processing, full-stack systems, and language technology.
+    status: maintained
+    live_url: /#cv
+    tech_stack:
+      - Computational Linguistics
+      - NLP & Speech
+      - Python & TypeScript
+    highlights:
+      - View the interactive CV directly on this site or download the PDF copy

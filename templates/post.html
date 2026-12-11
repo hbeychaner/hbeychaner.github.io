@@ -1,0 +1,69 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>{{ post.title }} — {{ site.blog_title }}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="{{ post.excerpt }}" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/site.css" />
+	</head>
+	<body>
+		<div class="page-shell">
+			<header class="top-nav">
+				<a href="/" class="top-nav-brand">{{ site.title }}</a>
+				<ul class="top-nav-links">
+					<li><a href="/">Home</a></li>
+					<li><a href="/blog/">All Posts</a></li>
+					<li><a href="/#projects">Projects</a></li>
+					<li><a href="/#cv">CV</a></li>
+				</ul>
+			</header>
+
+			<article class="glass-panel">
+				<div class="post-meta">
+					{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
+					{% if post.categories %} &middot; {{ post.categories | join(', ') }}{% endif %}
+				</div>
+				<h1 class="major">{{ post.title }}</h1>
+
+				{% if post.tags %}
+				<div class="chip-row">
+					{% for tag in post.tags %}
+					<a href="/blog/?tag={{ tag | urlencode }}" class="chip">{{ tag }}</a>
+					{% endfor %}
+				</div>
+				{% endif %}
+
+				{% if post.featured_image %}
+				<img class="post-hero" src="{{ post.featured_image }}" alt="{{ post.title }}" fetchpriority="high" />
+				{% endif %}
+
+				<div class="post-content">
+					{{ post.body_html | safe }}
+				</div>
+
+				<nav class="post-nav" aria-label="Post pagination">
+					<div>
+						{% if prev_post %}
+						<div class="post-meta">&larr; Older</div>
+						<a href="{{ prev_post.url }}">{{ prev_post.title }}</a>
+						{% endif %}
+					</div>
+					<div class="post-nav-next">
+						{% if next_post %}
+						<div class="post-meta">Newer &rarr;</div>
+						<a href="{{ next_post.url }}">{{ next_post.title }}</a>
+						{% endif %}
+					</div>
+				</nav>
+			</article>
+
+			<footer id="footer">
+				<p class="copyright">&copy; {{ current_year }} {{ site.author_name }}. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+			</footer>
+		</div>
+
+		<div id="bg"></div>
+	</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.blog_title }} — {{ site.title }}</title>
+    <link>{{ site.base_url }}/blog/</link>
+    <description>{{ site.tagline }}</description>
+    {% for post in posts %}
+    <item>
+      <title>{{ post.title }}</title>
+      <link>{{ site.base_url }}{{ post.url }}</link>
+      <guid>{{ site.base_url }}{{ post.url }}</guid>
+      <pubDate>{{ post.rfc822_date }}</pubDate>
+      <description>{{ post.excerpt }}</description>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>
