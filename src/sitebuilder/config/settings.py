@@ -16,6 +16,7 @@ class SiteIdentityConfig(BaseModel):
         "AI engineering, computational linguistics, travel writing, and personal projects."
     )
     base_url: str = "https://hbeychaner.github.io"
+    media_base_url: str = "https://pub-ad06c6769dff40ff8b0d37dc80778260.r2.dev"
     legacy_domain: str = "travelacorn.cz"
     author_name: str = "Brandon Eychaner"
     github_url: str = "https://github.com/hbeychaner"

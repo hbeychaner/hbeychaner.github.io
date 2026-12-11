@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from sitebuilder.container import Container
+from sitebuilder.media import R2Credentials
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -37,6 +38,10 @@ def _build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "build-cv",
         help="Compile cv/resume.tex via xelatex or tectonic into assets/custom/cv.pdf.",
+    )
+    subparsers.add_parser(
+        "sync-media",
+        help="Upload optimized assets/media/ files to Cloudflare R2 using .env credentials.",
     )
     return parser
 
@@ -79,6 +84,17 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Compiled CV using {result.compiler.value}: "
             f"{result.source_tex} -> {result.output_pdf} ({result.size_bytes} bytes)."
+        )
+        return 0
+
+    if args.command == "sync-media":
+        creds = R2Credentials.from_env()
+        sync_result = container.r2_syncer.sync(creds)
+        print(
+            f"Synced to R2 bucket '{sync_result.bucket}': "
+            f"{sync_result.uploaded_count} uploaded "
+            f"({sync_result.uploaded_bytes / (1024 * 1024):.1f} MB), "
+            f"{sync_result.skipped_count} unchanged / {sync_result.total_local_files} total."
         )
         return 0
 

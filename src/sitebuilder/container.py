@@ -4,7 +4,7 @@ from sitebuilder.config import SiteBuilderConfig, get_config
 from sitebuilder.cv import CvCompiler
 from sitebuilder.geo import LocationResolver
 from sitebuilder.ingest import BloggerParser, ContentCleaner, ContentStore, WxrParser
-from sitebuilder.media import ImageOptimizer, MigrationService
+from sitebuilder.media import ImageOptimizer, MigrationService, R2MediaSyncer
 from sitebuilder.render import ProjectLoader, SiteRenderer
 
 
@@ -21,6 +21,7 @@ class Container:
         self.project_loader = ProjectLoader()
         self.location_resolver = LocationResolver()
         self.cv_compiler = CvCompiler(self.config.cv)
+        self.r2_syncer = R2MediaSyncer(self.config.paths.assets_dir / "media")
         self.migration_service = MigrationService(
             config=self.config,
             parser=self.parser,

@@ -8,7 +8,7 @@ Personal hub for **Brandon Eychaner**, hosting the restored **Travel Acorn** blo
 - **`cv/`**: Awesome-CV LaTeX source (`cv/resume.tex` & `cv/resume/*.tex`); compiled automatically to `/assets/cv.pdf` on every push via GitHub Actions (or locally via `make cv`). See [cv/README.md](cv/README.md) for the IDE workflow.
 - **`content/`**: Clean, human-editable Markdown/HTML posts (`content/posts/`) and pages (`content/pages/`) with YAML frontmatter plus structured project metadata (`content/projects.yaml`).
 - **`templates/`**: HTML5 UP Dimension Jinja2 templates (`index.html`, `blog_index.html`, `post.html`, `404.html`, `feed.xml`, `sitemap.xml`).
-- **`assets/`**: HTML5 UP Dimension upstream assets (CC BY 3.0), custom styles/JS (`assets/custom/`), and deduplicated, web-optimized media (`assets/media/`).
+- **`assets/`**: HTML5 UP Dimension upstream assets (CC BY 3.0) and custom styles/JS (`assets/custom/`). Optimized blog media (`assets/media/`, gitignored) is synced to Cloudflare R2 (`make sync-media`) and served via `SiteIdentityConfig.media_base_url`.
 - **`data/`** *(gitignored)*: Raw WordPress WXR XML, media library exports, and `media_audit_report.json`.
 - **`dist/`** *(gitignored)*: Built static site deployed to GitHub Pages via GitHub Actions.
 
@@ -17,9 +17,11 @@ Personal hub for **Brandon Eychaner**, hosting the restored **Travel Acorn** blo
 ```bash
 uv sync
 make test
-make migrate   # Re-run WordPress WXR + media migration from data/raw/
-make build     # Render dist/
-make serve     # Preview locally at http://localhost:8000
+make migrate     # Re-run WordPress WXR + media migration from data/raw/
+make sync-media  # Upload optimized assets/media/ to Cloudflare R2 (requires .env)
+make cv          # Compile cv/resume.tex to assets/custom/cv.pdf locally
+make build       # Render dist/
+make serve       # Preview locally at http://localhost:8000
 ```
 
 `make test` runs Ruff lint & format checks, Pyright strict type checking, and Pytest with Pydantic v2 deprecation warnings promoted to errors.

@@ -7,7 +7,10 @@ __pycache__/
 .mypy_cache/
 *.egg-info/
 
-# Raw dumps, build output, local planning, and logs
+# Raw dumps, build output, local planning, env secrets, media cache, and logs
+.env
+.env.*
+assets/media/
 data/
 dist/
 planning/

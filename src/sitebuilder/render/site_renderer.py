@@ -281,6 +281,8 @@ class SiteRenderer:
         words = len(plain.split())
         reading_minutes = max(1, math.ceil(words / _WORDS_PER_MINUTE))
         geo = fm.location or self._location_resolver.resolve(fm.tags, fm.title, fm.slug)
+        featured = self._rewrite_media_url(fm.featured_image)
+        body_html = self._rewrite_media_html(doc.body_html)
         return PostView(
             title=fm.title,
             slug=fm.slug,
@@ -289,15 +291,29 @@ class SiteRenderer:
             iso_date=fm.published_at.strftime("%Y-%m-%d"),
             date_display=fm.published_at.strftime("%b %d, %Y"),
             excerpt=fm.excerpt,
-            featured_image=fm.featured_image,
+            featured_image=featured,
             location_label=geo.label if geo else None,
             location_country=geo.country if geo else None,
             location=geo,
             categories=fm.categories,
             tags=fm.tags,
             reading_minutes=reading_minutes,
-            body_html=doc.body_html,
+            body_html=body_html,
         )
+
+    def _rewrite_media_url(self, url: str | None) -> str | None:
+        if url is None:
+            return None
+        base = self._config.site.media_base_url.rstrip("/")
+        if base and url.startswith("/assets/media/"):
+            return f"{base}/{url.removeprefix('/assets/media/')}"
+        return url
+
+    def _rewrite_media_html(self, html_content: str) -> str:
+        base = self._config.site.media_base_url.rstrip("/")
+        if not base:
+            return html_content
+        return html_content.replace("/assets/media/", f"{base}/")
 
     def _build_map_pins(self, posts: list[PostView]) -> list[MapPin]:
         grouped: dict[str, MapPin] = {}
@@ -374,7 +390,7 @@ class SiteRenderer:
             shutil.copytree(custom_assets, dist / "assets", dirs_exist_ok=True)
 
         media_dir = assets_root / "media"
-        if media_dir.exists():
+        if not self._config.site.media_base_url.strip() and media_dir.exists():
             shutil.copytree(media_dir, dist / "assets" / "media", dirs_exist_ok=True)
 
         if (dist / "assets" / "cv.pdf").exists():
