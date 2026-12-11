@@ -1,3 +1,423 @@
-intro: >-
-  Selected travel, street, and landscape photography. Click any photograph to inspect it full-screen.
-albums: []
+intro: Selected travel, street, and landscape photography. Click any photograph to
+  inspect it full-screen.
+albums:
+- slug: animals
+  title: Animals
+  description: ''
+  photos:
+  - title: Dsc01118
+    image_url: /assets/media/photography/animals/dsc01118.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc01531
+    image_url: /assets/media/photography/animals/dsc01531.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc02986
+    image_url: /assets/media/photography/animals/dsc02986.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03709
+    image_url: /assets/media/photography/animals/dsc03709.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04714 Enhanced Nr
+    image_url: /assets/media/photography/animals/dsc04714-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04870
+    image_url: /assets/media/photography/animals/dsc04870.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06023
+    image_url: /assets/media/photography/animals/dsc06023.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06155
+    image_url: /assets/media/photography/animals/dsc06155.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06193
+    image_url: /assets/media/photography/animals/dsc06193.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06375 2
+    image_url: /assets/media/photography/animals/dsc06375-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07201 3
+    image_url: /assets/media/photography/animals/dsc07201-3.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07258
+    image_url: /assets/media/photography/animals/dsc07258.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07702
+    image_url: /assets/media/photography/animals/dsc07702.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08359
+    image_url: /assets/media/photography/animals/dsc08359.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08418
+    image_url: /assets/media/photography/animals/dsc08418.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Img 2243
+    image_url: /assets/media/photography/animals/img-2243.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Pxl 20230505 073926835
+    image_url: /assets/media/photography/animals/pxl-20230505-073926835.webp
+    location: ''
+    caption: ''
+    year: ''
+- slug: cities
+  title: Cities
+  description: ''
+  photos:
+  - title: Dsc00649 2
+    image_url: /assets/media/photography/cities/dsc00649-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03682
+    image_url: /assets/media/photography/cities/dsc03682.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03698
+    image_url: /assets/media/photography/cities/dsc03698.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03714
+    image_url: /assets/media/photography/cities/dsc03714.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03774 Hdr 2
+    image_url: /assets/media/photography/cities/dsc03774-hdr-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03811
+    image_url: /assets/media/photography/cities/dsc03811.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03916
+    image_url: /assets/media/photography/cities/dsc03916.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04055 Enhanced Nr
+    image_url: /assets/media/photography/cities/dsc04055-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04533
+    image_url: /assets/media/photography/cities/dsc04533.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05328
+    image_url: /assets/media/photography/cities/dsc05328.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05330
+    image_url: /assets/media/photography/cities/dsc05330.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05527
+    image_url: /assets/media/photography/cities/dsc05527.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07782 Enhanced Nr
+    image_url: /assets/media/photography/cities/dsc07782-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08137
+    image_url: /assets/media/photography/cities/dsc08137.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Pxl 20250429 181233742
+    image_url: /assets/media/photography/cities/pxl-20250429-181233742.webp
+    location: ''
+    caption: ''
+    year: ''
+- slug: nature
+  title: Nature
+  description: ''
+  photos:
+  - title: Dsc01056
+    image_url: /assets/media/photography/nature/dsc01056.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc02454 2
+    image_url: /assets/media/photography/nature/dsc02454-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03183
+    image_url: /assets/media/photography/nature/dsc03183.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03425
+    image_url: /assets/media/photography/nature/dsc03425.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03715
+    image_url: /assets/media/photography/nature/dsc03715.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03945
+    image_url: /assets/media/photography/nature/dsc03945.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04736
+    image_url: /assets/media/photography/nature/dsc04736.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04879
+    image_url: /assets/media/photography/nature/dsc04879.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05139
+    image_url: /assets/media/photography/nature/dsc05139.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05687
+    image_url: /assets/media/photography/nature/dsc05687.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05694
+    image_url: /assets/media/photography/nature/dsc05694.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06139
+    image_url: /assets/media/photography/nature/dsc06139.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06183
+    image_url: /assets/media/photography/nature/dsc06183.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06317 Enhanced Nr
+    image_url: /assets/media/photography/nature/dsc06317-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06510 Pano
+    image_url: /assets/media/photography/nature/dsc06510-pano.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07055 Hdr
+    image_url: /assets/media/photography/nature/dsc07055-hdr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07154
+    image_url: /assets/media/photography/nature/dsc07154.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07158
+    image_url: /assets/media/photography/nature/dsc07158.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08438
+    image_url: /assets/media/photography/nature/dsc08438.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08620
+    image_url: /assets/media/photography/nature/dsc08620.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08741
+    image_url: /assets/media/photography/nature/dsc08741.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Img 20180826 123727
+    image_url: /assets/media/photography/nature/img-20180826-123727.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Img 20181031 123319
+    image_url: /assets/media/photography/nature/img-20181031-123319.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Pxl 20230513 075119887 Enhanced Sr
+    image_url: /assets/media/photography/nature/pxl-20230513-075119887-enhanced-sr.webp
+    location: ''
+    caption: ''
+    year: ''
+- slug: people
+  title: People
+  description: ''
+  photos:
+  - title: Dsc00220 Enhanced Nr 2
+    image_url: /assets/media/photography/people/dsc00220-enhanced-nr-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc01322 Enhanced Nr
+    image_url: /assets/media/photography/people/dsc01322-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc02442
+    image_url: /assets/media/photography/people/dsc02442.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03760
+    image_url: /assets/media/photography/people/dsc03760.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc03944
+    image_url: /assets/media/photography/people/dsc03944.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04275
+    image_url: /assets/media/photography/people/dsc04275.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc04370
+    image_url: /assets/media/photography/people/dsc04370.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05501
+    image_url: /assets/media/photography/people/dsc05501.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06862
+    image_url: /assets/media/photography/people/dsc06862.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07136
+    image_url: /assets/media/photography/people/dsc07136.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc07782 Enhanced Nr
+    image_url: /assets/media/photography/people/dsc07782-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc08552
+    image_url: /assets/media/photography/people/dsc08552.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09006
+    image_url: /assets/media/photography/people/dsc09006.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09008
+    image_url: /assets/media/photography/people/dsc09008.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09124 2
+    image_url: /assets/media/photography/people/dsc09124-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09317
+    image_url: /assets/media/photography/people/dsc09317.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09364 2
+    image_url: /assets/media/photography/people/dsc09364-2.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09376
+    image_url: /assets/media/photography/people/dsc09376.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc09434
+    image_url: /assets/media/photography/people/dsc09434.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Img 20170724 123918469
+    image_url: /assets/media/photography/people/img-20170724-123918469.webp
+    location: ''
+    caption: ''
+    year: ''
+- slug: space
+  title: Space
+  description: ''
+  photos:
+  - title: Dsc05284
+    image_url: /assets/media/photography/space/dsc05284.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc05484
+    image_url: /assets/media/photography/space/dsc05484.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Dsc06301 Enhanced Nr
+    image_url: /assets/media/photography/space/dsc06301-enhanced-nr.webp
+    location: ''
+    caption: ''
+    year: ''
+  - title: Pxl 20221005 020150026~2 2
+    image_url: /assets/media/photography/space/pxl-20221005-020150026-2-2.webp
+    location: ''
+    caption: ''
+    year: ''
