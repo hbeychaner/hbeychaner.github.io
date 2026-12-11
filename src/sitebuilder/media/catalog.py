@@ -14,8 +14,9 @@ _DOC_EXTS = frozenset({".pdf", ".docx", ".doc"})
 _SIZE_SUFFIX_RE = re.compile(r"-\d+x\d+$")
 _EDIT_SUFFIX_RE = re.compile(r"-e\d{10,}$")
 _SCALED_SUFFIX_RE = re.compile(r"-scaled$")
-_COPY_SUFFIX_RE = re.compile(r"-(?:1|2|3)$")
+_COPY_SUFFIX_RE = re.compile(r"(?:-(?:1|2|3)|\(\d+\))$")
 _CROP_PREFIX_RE = re.compile(r"^crop-\d+-\d+-\d+-\d+-\d+-")
+_IGNORED_MEDIA_EXTS = frozenset({".json", ".csv", ".txt", ".html", ".xml", ".atom"})
 
 
 def normalize_media_stem(filename: str) -> str:
@@ -66,20 +67,27 @@ class MediaCatalog:
 
     @classmethod
     def from_directory(cls, media_dir: Path) -> "MediaCatalog":
-        """Scan a media export directory and deduplicate files by SHA-256."""
-        if not media_dir.exists():
-            return cls([], 0, 0)
+        """Scan a single media export directory and deduplicate files by SHA-256."""
+        return cls.from_directories([media_dir])
 
+    @classmethod
+    def from_directories(cls, media_dirs: list[Path]) -> "MediaCatalog":
+        """Scan one or more media export directories and deduplicate files by SHA-256."""
         grouped: dict[str, list[Path]] = {}
         raw_count = 0
         raw_bytes = 0
-        for path in sorted(media_dir.rglob("*")):
-            if not path.is_file():
+        for media_dir in media_dirs:
+            if not media_dir.exists():
                 continue
-            raw_count += 1
-            raw_bytes += path.stat().st_size
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            grouped.setdefault(digest, []).append(path)
+            for path in sorted(media_dir.rglob("*")):
+                if not path.is_file():
+                    continue
+                if path.suffix.lower() in _IGNORED_MEDIA_EXTS:
+                    continue
+                raw_count += 1
+                raw_bytes += path.stat().st_size
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                grouped.setdefault(digest, []).append(path)
 
         assets: list[MediaAsset] = []
         for digest, paths in grouped.items():

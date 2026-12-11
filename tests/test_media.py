@@ -48,6 +48,7 @@ def test_normalize_media_stem_strips_wordpress_suffixes() -> None:
     assert normalize_media_stem("crop-0-0-2560-1332-0-IMG_2243-3-scaled.jpg") == "img_2243"
     assert normalize_media_stem("photo-1024x768.png") == "photo"
     assert normalize_media_stem("photo-e1501234567890.jpg") == "photo"
+    assert normalize_media_stem("blogger-image-123(2).jpg") == "blogger-image-123"
 
 
 def test_media_catalog_deduplicates_and_resolves(tmp_path: Path) -> None:
@@ -94,7 +95,9 @@ def test_migration_service_rewrites_local_and_reports_broken(tmp_path: Path) -> 
     config = SiteBuilderConfig(
         paths=PathsConfig(
             raw_wxr_path=wxr_path,
+            raw_blogger_feed_path=None,
             raw_media_dir=raw_media,
+            extra_media_dirs=[],
             content_dir=tmp_path / "content",
             assets_dir=tmp_path / "assets",
             templates_dir=tmp_path / "templates",

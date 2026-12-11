@@ -17,7 +17,13 @@ from sitebuilder.domain import (
     MediaResolutionStatus,
     WxrDocument,
 )
-from sitebuilder.ingest import ContentCleaner, ContentStore, WxrParser
+from sitebuilder.ingest import (
+    BloggerParser,
+    ContentCleaner,
+    ContentStore,
+    WxrParser,
+    normalize_title_key,
+)
 from sitebuilder.media.catalog import MediaCatalog
 from sitebuilder.media.optimizer import ImageOptimizer
 
@@ -36,26 +42,38 @@ class MigrationService:
         self,
         config: SiteBuilderConfig,
         parser: WxrParser,
+        blogger_parser: BloggerParser,
         cleaner: ContentCleaner,
         store: ContentStore,
         optimizer: ImageOptimizer,
     ) -> None:
         self._config = config
         self._parser = parser
+        self._blogger_parser = blogger_parser
         self._cleaner = cleaner
         self._store = store
         self._optimizer = optimizer
 
     def run(self, *, mirror_external: bool = False) -> MediaAuditReport:
-        """Execute full WordPress migration and return a typed MediaAuditReport."""
+        """Execute full WordPress + Blogger migration and return a typed MediaAuditReport."""
         export = self._parser.parse(self._config.paths.raw_wxr_path)
-        catalog = MediaCatalog.from_directory(self._config.paths.raw_media_dir)
+        media_dirs = [self._config.paths.raw_media_dir, *self._config.paths.extra_media_dirs]
+        catalog = MediaCatalog.from_directories(media_dirs)
         attachment_urls = {att.post_id: att.url for att in export.attachments}
+
+        existing_titles = {normalize_title_key(post.title) for post in export.posts}
+        merged_posts = list(export.posts)
+        blogger_feed = self._config.paths.raw_blogger_feed_path
+        if blogger_feed is not None and blogger_feed.exists():
+            for b_post in self._blogger_parser.parse(blogger_feed):
+                if normalize_title_key(b_post.title) not in existing_titles:
+                    merged_posts.append(b_post)
+                    existing_titles.add(normalize_title_key(b_post.title))
 
         resolutions: list[MediaResolution] = []
         http_client = httpx.Client(timeout=15.0, follow_redirects=True) if mirror_external else None
         try:
-            for wxr_doc in [*export.posts, *export.pages]:
+            for wxr_doc in [*merged_posts, *export.pages]:
                 doc, doc_resolutions = self._migrate_document(
                     wxr_doc=wxr_doc,
                     catalog=catalog,
@@ -158,34 +176,36 @@ class MigrationService:
         parsed = urlparse(url)
         host = parsed.netloc.lower()
         is_legacy_local = not host or self._config.site.legacy_domain in host
+        is_known_blogger_host = any(h in host for h in _EXTERNAL_IMAGE_HOSTS)
 
-        if is_legacy_local:
+        if is_legacy_local or is_known_blogger_host:
             asset = catalog.resolve_url(url)
-            if asset is None:
+            if asset is not None:
+                exported = self._optimizer.export_asset(asset, media_subdir)
+                if exported is None:
+                    return MediaResolution(
+                        source_slug=slug,
+                        original_url=url,
+                        status=MediaResolutionStatus.SKIPPED,
+                        matched_local_path=asset.canonical_path,
+                        note="Exceeded max_file_size_mb",
+                    )
+                return MediaResolution(
+                    source_slug=slug,
+                    original_url=url,
+                    status=MediaResolutionStatus.RESOLVED_LOCAL,
+                    resolved_web_path=self._to_web_path(exported),
+                    matched_local_path=asset.canonical_path,
+                )
+            if is_legacy_local:
                 return MediaResolution(
                     source_slug=slug,
                     original_url=url,
                     status=MediaResolutionStatus.BROKEN_LOCAL,
-                    note="Not found in media_library_export",
+                    note="Not found in media exports",
                 )
-            exported = self._optimizer.export_asset(asset, media_subdir)
-            if exported is None:
-                return MediaResolution(
-                    source_slug=slug,
-                    original_url=url,
-                    status=MediaResolutionStatus.SKIPPED,
-                    matched_local_path=asset.canonical_path,
-                    note="Exceeded max_file_size_mb",
-                )
-            return MediaResolution(
-                source_slug=slug,
-                original_url=url,
-                status=MediaResolutionStatus.RESOLVED_LOCAL,
-                resolved_web_path=self._to_web_path(exported),
-                matched_local_path=asset.canonical_path,
-            )
 
-        if http_client is not None and any(h in host for h in _EXTERNAL_IMAGE_HOSTS):
+        if http_client is not None and is_known_blogger_host:
             return self._mirror_external_image(url, slug, media_subdir, http_client)
 
         return MediaResolution(
