@@ -10,7 +10,7 @@
 		<link rel="stylesheet" href="/assets/css/site.css" />
 	</head>
 	<body>
-		<div class="page-shell">
+		<div class="page-shell page-shell-wide">
 			<header class="top-nav">
 				<a href="/" class="top-nav-brand">{{ site.title }}</a>
 				<ul class="top-nav-links">
@@ -31,33 +31,84 @@
 				{% endif %}
 
 				{% if albums %}
+				<nav class="album-jump-bar" aria-label="Jump to album">
+					{% for album in albums %}
+					<a href="#album-{{ album.slug }}" class="album-pill">
+						{{ album.title }} <span>{{ album.photos | length }}</span>
+					</a>
+					{% endfor %}
+				</nav>
+
 				{% for album in albums %}
-				<section class="photo-album">
-					<h2 class="photo-album-title">{{ album.title }}</h2>
-					{% if album.description %}
-					<p class="hub-intro-note">{{ album.description }}</p>
-					{% endif %}
-					<div class="photo-grid">
-						{% for photo in album.photos %}
-						<figure class="photo-card">
+				<section
+					id="album-{{ album.slug }}"
+					class="photo-album"
+					aria-roledescription="carousel"
+					aria-label="{{ album.title }} photography series"
+					data-carousel
+					data-album-slug="{{ album.slug }}"
+				>
+					<div class="photo-album-header">
+						<div>
+							<h2 class="photo-album-title">{{ album.title }}</h2>
+							{% if album.description %}
+							<p class="photo-album-desc">{{ album.description }}</p>
+							{% endif %}
+						</div>
+						<div class="photo-album-meta">
+							<span class="carousel-counter" data-carousel-counter>1 / {{ album.photos | length }}</span>
+						</div>
+					</div>
+
+					<div class="carousel-viewport">
+						<div class="carousel-controls">
 							<button
 								type="button"
-								class="photo-trigger"
-								data-lightbox-src="{{ photo.image_url }}"
-								data-lightbox-title="{{ photo.title }}"
-								data-lightbox-meta="{{ photo.location }}{% if photo.location and photo.year %} &middot; {% endif %}{{ photo.year }}"
-								data-lightbox-caption="{{ photo.caption }}"
-								aria-label="Open {{ photo.title }}"
+								class="carousel-btn carousel-btn-prev"
+								data-direction="previous"
+								aria-label="Previous photo in {{ album.title }}"
+							>&lsaquo;</button>
+							<button
+								type="button"
+								class="carousel-btn carousel-btn-next"
+								data-direction="next"
+								aria-label="Next photo in {{ album.title }}"
+							>&rsaquo;</button>
+						</div>
+
+						<div class="carousel-track" tabindex="0" role="group" aria-label="{{ album.title }} slides" data-carousel-track>
+							{% for photo in album.photos %}
+							<figure
+								class="carousel-slide"
+								role="group"
+								aria-roledescription="slide"
+								aria-label="{{ loop.index }} of {{ album.photos | length }}"
+								data-slide-index="{{ loop.index0 }}"
 							>
-								<img src="{{ photo.image_url }}" alt="{{ photo.title }}" loading="lazy" decoding="async" />
-							</button>
-							<figcaption class="photo-caption">
-								<strong>{{ photo.title }}</strong>
-								{% if photo.location %}<span>{{ photo.location }}</span>{% endif %}
-							</figcaption>
-						</figure>
-						{% endfor %}
+								<button
+									type="button"
+									class="photo-trigger"
+									data-lightbox-src="{{ photo.image_url }}"
+									data-lightbox-album="{{ album.slug }}"
+									data-lightbox-album-title="{{ album.title }}"
+									data-lightbox-title="{{ photo.title }}"
+									data-lightbox-meta="{{ photo.location }}{% if photo.location and photo.year %} &middot; {% endif %}{{ photo.year }}"
+									data-lightbox-caption="{{ photo.caption }}"
+									aria-label="Inspect {{ photo.title }} full screen"
+								>
+									<img
+										src="{{ photo.image_url }}"
+										alt="{{ photo.title }}"
+										{% if loop.first and album.slug == albums[0].slug %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+										decoding="async"
+									/>
+								</button>
+							</figure>
+							{% endfor %}
+						</div>
 					</div>
+
+					<p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
 				</section>
 				{% endfor %}
 				{% else %}
@@ -78,6 +129,7 @@
 				<img id="lightbox-img" src="" alt="" />
 				<div class="lightbox-info">
 					<div class="lightbox-text">
+						<span id="lightbox-counter" class="lightbox-counter"></span>
 						<strong id="lightbox-title"></strong>
 						<span id="lightbox-meta"></span>
 						<p id="lightbox-caption"></p>
