@@ -1,0 +1,56 @@
+[project]
+name = "hbeychaner-sitebuilder"
+version = "0.1.0"
+description = "Typed Python 3.13 WordPress migration and HTML5 UP Dimension static site builder for hbeychaner.github.io"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "httpx>=0.28.1",
+    "jinja2>=3.1.5",
+    "lxml>=5.3.0",
+    "markdown>=3.7",
+    "pillow>=11.1.0",
+    "pydantic>=2.10.6",
+    "pydantic-settings>=2.7.1",
+    "pyyaml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.394",
+    "pytest>=8.3.4",
+    "ruff>=0.9.6",
+    "types-beautifulsoup4>=4.12.0.20250204",
+    "types-markdown>=3.7.0.20241204",
+    "types-pyyaml>=6.0.12.20241230",
+]
+
+[project.scripts]
+sitebuilder = "sitebuilder.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sitebuilder"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "RUF"]
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::pydantic.PydanticDeprecatedSince20"]

@@ -1,0 +1,57 @@
+"""Centralized pydantic-settings configuration for the site builder."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import BaseModel, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class SiteIdentityConfig(BaseModel):
+    """Public site branding and URL settings."""
+
+    title: str = "Harold Eychaner"
+    blog_title: str = "Travel Acorn"
+    tagline: str = "Software engineering, travel writing, and personal projects."
+    base_url: str = "https://hbeychaner.github.io"
+    legacy_domain: str = "travelacorn.cz"
+    author_name: str = "Harold Eychaner"
+
+
+class PathsConfig(BaseModel):
+    """Filesystem paths for raw inputs, authored content, assets, and build output."""
+
+    raw_wxr_path: Path = Path("data/raw/Website/WordPress.2024-12-03.xml")
+    raw_media_dir: Path = Path("data/raw/media_library_export-2024_12_03_21_59_39")
+    content_dir: Path = Path("content")
+    assets_dir: Path = Path("assets")
+    templates_dir: Path = Path("templates")
+    dist_dir: Path = Path("dist")
+
+
+class MediaConfig(BaseModel):
+    """Image optimization and GitHub Pages size-guard settings."""
+
+    max_image_width_px: int = Field(default=1600, ge=320)
+    webp_quality: int = Field(default=82, ge=1, le=100)
+    max_file_size_mb: int = Field(default=50, ge=1, le=100)
+
+
+class SiteBuilderConfig(BaseSettings):
+    """Root configuration loaded from environment variables with SITEBUILDER_ prefix."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="SITEBUILDER_",
+        env_nested_delimiter="__",
+        extra="ignore",
+    )
+
+    site: SiteIdentityConfig = Field(default_factory=SiteIdentityConfig)
+    paths: PathsConfig = Field(default_factory=PathsConfig)
+    media: MediaConfig = Field(default_factory=MediaConfig)
+
+
+@lru_cache(maxsize=1)
+def get_config() -> SiteBuilderConfig:
+    """Return the cached root configuration instance."""
+    return SiteBuilderConfig()

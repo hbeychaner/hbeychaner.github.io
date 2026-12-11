@@ -1,0 +1,20 @@
+# Python & tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Raw dumps, build output, local planning, and logs
+data/
+dist/
+planning/
+logs/
+*.zip
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
