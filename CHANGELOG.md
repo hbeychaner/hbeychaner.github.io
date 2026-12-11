@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- Organized `/blog/` into collapsible native `<details>` expanders with a toggle between **Continent › Country** and **By Year** (plus Expand/Collapse all and auto-expansion on search or map pin selection).
 - Replaced Dimension modal popups with dedicated full pages (`/projects/`, `/cv/`, `/about/`) while preserving the Dimension landing hub on `/`.
 - Switched Leaflet world map tiles from CartoDB to API-key-free OpenStreetMap tiles with CSS dark-mode styling.
 

@@ -49,3 +49,12 @@ class ProjectStatus(StrEnum):
     ACTIVE = "active"
     MAINTAINED = "maintained"
     ARCHIVE = "archive"
+
+
+class Continent(StrEnum):
+    """Geographic continent grouping for the blog archive."""
+
+    EUROPE = "Europe"
+    ASIA = "Asia"
+    NORTH_AMERICA = "North America"
+    OTHER = "General & Dispatches"

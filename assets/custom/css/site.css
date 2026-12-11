@@ -196,7 +196,122 @@
 .filter-status {
     font-size: 0.82rem;
     color: rgba(255, 255, 255, 0.72);
-    margin-bottom: 1rem;
+}
+
+.archive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.group-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.archive-toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.archive-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.archive-group {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.035);
+    overflow: hidden;
+}
+
+.archive-group-country {
+    margin-bottom: 0.65rem;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.archive-group-country:last-child {
+    margin-bottom: 0;
+}
+
+.archive-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.archive-summary::-webkit-details-marker {
+    display: none;
+}
+
+.archive-summary:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.archive-summary-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.16rem;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.archive-summary-title::before {
+    content: "\25B8";
+    display: inline-block;
+    margin-right: 0.65rem;
+    font-size: 0.85rem;
+    color: #9cd6f0;
+    transition: transform 0.18s ease;
+}
+
+details[open] > .archive-summary .archive-summary-title::before {
+    transform: rotate(90deg);
+}
+
+.archive-summary-sub {
+    padding: 0.75rem 1.1rem;
+}
+
+.archive-summary-sub .archive-summary-title {
+    font-size: 0.84rem;
+    letter-spacing: 0.12rem;
+}
+
+.archive-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(110, 193, 228, 0.18);
+    border: 1px solid rgba(110, 193, 228, 0.42);
+    color: #c7ecfb;
+    min-width: 2rem;
+    text-align: center;
+}
+
+.archive-group-body {
+    padding: 0.75rem 1.15rem 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.archive-group-body .card-grid {
+    margin: 0.25rem 0 0;
 }
 
 /* Post Reader Typography & Media */

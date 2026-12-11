@@ -12,7 +12,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel
 
 from sitebuilder.config import SiteBuilderConfig
-from sitebuilder.domain import ContentDocument, ContentKind, GeoLocation
+from sitebuilder.domain import ContentDocument, ContentKind, Continent, GeoLocation
 from sitebuilder.geo import LocationResolver
 from sitebuilder.ingest import ContentStore
 from sitebuilder.render.project_loader import ProjectLoader
@@ -60,6 +60,28 @@ class MapPin(BaseModel):
     posts: list[MapPostItem]
 
 
+class CountryGroup(BaseModel):
+    """Posts grouped under a single country expander."""
+
+    name: str
+    posts: list[PostView]
+
+
+class ContinentGroup(BaseModel):
+    """Countries grouped under a top-level continent expander."""
+
+    name: str
+    post_count: int
+    countries: list[CountryGroup]
+
+
+class YearGroup(BaseModel):
+    """Posts grouped under a single year expander."""
+
+    year: str
+    posts: list[PostView]
+
+
 class BuildSummary(BaseModel):
     """Summary metrics produced by SiteRenderer.build()."""
 
@@ -103,6 +125,8 @@ class SiteRenderer:
 
         post_views = [self._to_post_view(doc) for doc in raw_posts]
         map_pins = self._build_map_pins(post_views)
+        continent_groups = self._build_continent_groups(post_views)
+        year_groups = self._build_year_groups(post_views)
         mapped_count = sum(1 for p in post_views if p.location is not None)
         countries = sorted({p.location_country for p in post_views if p.location_country})
 
@@ -172,6 +196,8 @@ class SiteRenderer:
             blog_dir / "index.html",
             site=self._config.site,
             posts=post_views,
+            continent_groups=continent_groups,
+            year_groups=year_groups,
             total_posts=len(post_views),
             mapped_posts=mapped_count,
             total_locations=len(map_pins),
@@ -298,6 +324,41 @@ class SiteRenderer:
             else:
                 pin.posts.append(item)
         return sorted(grouped.values(), key=lambda p: len(p.posts), reverse=True)
+
+    def _build_continent_groups(self, posts: list[PostView]) -> list[ContinentGroup]:
+        order = (Continent.EUROPE, Continent.ASIA, Continent.NORTH_AMERICA, Continent.OTHER)
+        by_continent: dict[Continent, dict[str, list[PostView]]] = {c: {} for c in order}
+        for post in posts:
+            continent = post.location.continent if post.location else Continent.OTHER
+            country = post.location.country if post.location else "General"
+            by_continent[continent].setdefault(country, []).append(post)
+
+        groups: list[ContinentGroup] = []
+        for continent in order:
+            country_map = by_continent[continent]
+            if not country_map:
+                continue
+            countries = [
+                CountryGroup(name=name, posts=c_posts)
+                for name, c_posts in sorted(
+                    country_map.items(),
+                    key=lambda kv: (-len(kv[1]), kv[0]),
+                )
+            ]
+            total = sum(len(c.posts) for c in countries)
+            groups.append(
+                ContinentGroup(name=continent.value, post_count=total, countries=countries)
+            )
+        return groups
+
+    def _build_year_groups(self, posts: list[PostView]) -> list[YearGroup]:
+        by_year: dict[str, list[PostView]] = {}
+        for post in posts:
+            by_year.setdefault(post.year, []).append(post)
+        return [
+            YearGroup(year=year, posts=y_posts)
+            for year, y_posts in sorted(by_year.items(), key=lambda kv: kv[0], reverse=True)
+        ]
 
     def _copy_static_assets(self, dist: Path) -> bool:
         assets_root = self._config.paths.assets_dir

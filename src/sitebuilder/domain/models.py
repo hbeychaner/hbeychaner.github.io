@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from sitebuilder.domain.enums import (
     ContentKind,
+    Continent,
     MediaKind,
     MediaResolutionStatus,
     PostStatus,
@@ -57,6 +58,7 @@ class GeoLocation(BaseModel):
 
     label: str
     country: str
+    continent: Continent = Continent.OTHER
     latitude: float
     longitude: float
 

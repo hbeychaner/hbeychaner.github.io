@@ -4,7 +4,28 @@ import re
 
 from pydantic import BaseModel
 
-from sitebuilder.domain import GeoLocation
+from sitebuilder.domain import Continent, GeoLocation
+
+_COUNTRY_CONTINENTS: dict[str, Continent] = {
+    "United States": Continent.NORTH_AMERICA,
+    "Cuba": Continent.NORTH_AMERICA,
+    "Iceland": Continent.EUROPE,
+    "Norway": Continent.EUROPE,
+    "Denmark": Continent.EUROPE,
+    "Ireland": Continent.EUROPE,
+    "United Kingdom": Continent.EUROPE,
+    "France": Continent.EUROPE,
+    "Switzerland": Continent.EUROPE,
+    "Germany": Continent.EUROPE,
+    "Andorra": Continent.EUROPE,
+    "Spain": Continent.EUROPE,
+    "Greece": Continent.EUROPE,
+    "Georgia": Continent.EUROPE,
+    "China": Continent.ASIA,
+    "Japan": Continent.ASIA,
+    "Thailand": Continent.ASIA,
+    "Cambodia": Continent.ASIA,
+}
 
 
 class PlaceEntry(BaseModel):
@@ -21,6 +42,7 @@ class PlaceEntry(BaseModel):
         return GeoLocation(
             label=self.label,
             country=self.country,
+            continent=_COUNTRY_CONTINENTS.get(self.country, Continent.OTHER),
             latitude=self.latitude,
             longitude=self.longitude,
         )
