@@ -124,13 +124,43 @@ class SiteRenderer:
             "index.html",
             dist / "index.html",
             site=self._config.site,
-            featured_posts=post_views[:6],
             total_posts=len(post_views),
             total_countries=len(countries),
-            year_span=year_span,
+            current_year=current_year,
+        )
+
+        projects_dir = dist / "projects"
+        projects_dir.mkdir(parents=True, exist_ok=True)
+        self._render_file(
+            env,
+            "projects.html",
+            projects_dir / "index.html",
+            site=self._config.site,
             projects=projects.projects,
+            current_year=current_year,
+        )
+
+        cv_dir = dist / "cv"
+        cv_dir.mkdir(parents=True, exist_ok=True)
+        self._render_file(
+            env,
+            "cv.html",
+            cv_dir / "index.html",
+            site=self._config.site,
             cv_page=cv_page,
             has_cv_pdf=has_cv_pdf,
+            current_year=current_year,
+        )
+
+        about_dir = dist / "about"
+        about_dir.mkdir(parents=True, exist_ok=True)
+        self._render_file(
+            env,
+            "about.html",
+            about_dir / "index.html",
+            site=self._config.site,
+            total_posts=len(post_views),
+            total_countries=len(countries),
             current_year=current_year,
         )
 

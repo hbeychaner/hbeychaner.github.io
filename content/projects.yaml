@@ -63,7 +63,7 @@ projects:
       Academic and engineering background spanning computational linguistics, natural
       language processing, full-stack systems, and language technology.
     status: maintained
-    live_url: /#cv
+    live_url: /cv/
     tech_stack:
       - Computational Linguistics
       - NLP & Speech

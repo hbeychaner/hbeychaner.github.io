@@ -59,10 +59,19 @@ def test_site_renderer_builds_hub_archive_and_posts(tmp_path: Path) -> None:
 
     index_html = (tmp_path / "dist" / "index.html").read_text(encoding="utf-8")
     assert "Brandon Eychaner" in index_html
-    assert "linkedin.com/in/haroldeychaner" in index_html
+    assert 'href="/projects/"' in index_html
+    assert 'href="/cv/"' in index_html
+    assert 'href="/about/"' in index_html
     assert "feed.xml" not in index_html
-    assert "Ubi" in index_html
-    assert "polyglot" not in index_html.lower()
+
+    projects_html = (tmp_path / "dist" / "projects" / "index.html").read_text(encoding="utf-8")
+    assert "Ubi" in projects_html
+    assert "polyglot" not in projects_html.lower()
+
+    about_html = (tmp_path / "dist" / "about" / "index.html").read_text(encoding="utf-8")
+    assert "linkedin.com/in/haroldeychaner" in about_html
+
+    assert (tmp_path / "dist" / "cv" / "index.html").exists()
 
     post_html = (tmp_path / "dist" / "blog" / "2017" / "osaka-ramen" / "index.html").read_text(
         encoding="utf-8"

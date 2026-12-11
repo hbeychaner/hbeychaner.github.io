@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Replaced Dimension modal popups with dedicated full pages (`/projects/`, `/cv/`, `/about/`) while preserving the Dimension landing hub on `/`.
+- Switched Leaflet world map tiles from CartoDB to API-key-free OpenStreetMap tiles with CSS dark-mode styling.
+
 ### Added
 - LaTeX CV module (`cv/` using Awesome-CV, `src/sitebuilder/cv/compiler.py`, `make cv` / `sitebuilder build-cv`, `cv/README.md`, `tests/test_cv.py`) and automatic XeLaTeX compilation in `.github/workflows/deploy.yml` so pushing updates to `cv/resume/*.tex` automatically refreshes the downloadable `/assets/cv.pdf`.
 - Interactive dark-themed Leaflet world map (`blog-map.js` + `LocationResolver` + `/blog/map-data.json`) pinning Travel Acorn posts by destination with click-to-filter integration.

@@ -54,6 +54,18 @@
     flex: 1;
 }
 
+.project-highlights {
+    margin: 0 0 0.95rem 1.1rem;
+    padding: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.project-highlights li {
+    margin-bottom: 0.3rem;
+}
+
 .chip-row {
     display: flex;
     flex-wrap: wrap;
@@ -389,6 +401,10 @@
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: #14181c;
     overflow: hidden;
+}
+
+.travel-map .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(85%);
 }
 
 @media screen and (max-width: 736px) {
