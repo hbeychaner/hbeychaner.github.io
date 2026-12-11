@@ -145,3 +145,48 @@ class ProjectCatalog(BaseModel):
     """Root container for content/projects.yaml."""
 
     projects: list[ProjectEntry] = Field(default_factory=list[ProjectEntry])
+
+
+class MusicTrack(BaseModel):
+    """Single music track or release displayed on /music/."""
+
+    title: str
+    year: str = ""
+    description: str = ""
+    youtube_music_url: str
+    youtube_embed_id: str | None = None
+    tags: list[str] = Field(default_factory=list[str])
+
+
+class MusicCatalog(BaseModel):
+    """Root container for content/music.yaml."""
+
+    bio: str = ""
+    channel_url: str = "https://music.youtube.com/@travelacorn"
+    tracks: list[MusicTrack] = Field(default_factory=list[MusicTrack])
+
+
+class PhotoItem(BaseModel):
+    """Single curated photograph in a portfolio album."""
+
+    title: str
+    image_url: str
+    location: str = ""
+    caption: str = ""
+    year: str = ""
+
+
+class PhotoAlbum(BaseModel):
+    """Named photography series or gallery section."""
+
+    slug: str
+    title: str
+    description: str = ""
+    photos: list[PhotoItem] = Field(default_factory=list[PhotoItem])
+
+
+class PhotographyCatalog(BaseModel):
+    """Root container for content/photography.yaml."""
+
+    intro: str = ""
+    albums: list[PhotoAlbum] = Field(default_factory=list[PhotoAlbum])

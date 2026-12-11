@@ -43,6 +43,10 @@ def _build_parser() -> argparse.ArgumentParser:
         "sync-media",
         help="Upload optimized assets/media/ files to Cloudflare R2 using .env credentials.",
     )
+    subparsers.add_parser(
+        "sync-photos",
+        help="Optimize data/photos/<album>/ into WebP, update photography.yaml, and upload to R2.",
+    )
     return parser
 
 
@@ -95,6 +99,15 @@ def main(argv: list[str] | None = None) -> int:
             f"{sync_result.uploaded_count} uploaded "
             f"({sync_result.uploaded_bytes / (1024 * 1024):.1f} MB), "
             f"{sync_result.skipped_count} unchanged / {sync_result.total_local_files} total."
+        )
+        return 0
+
+    if args.command == "sync-photos":
+        photo_res = container.photo_syncer.sync(upload_to_r2=True)
+        print(
+            f"Photography sync complete: {photo_res.albums_count} albums, "
+            f"{photo_res.total_photos} total photos "
+            f"({photo_res.newly_added} newly added, {photo_res.r2_uploaded} uploaded to R2)."
         )
         return 0
 

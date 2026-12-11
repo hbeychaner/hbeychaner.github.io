@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ site.base_url }}/</loc></url>
   <url><loc>{{ site.base_url }}/blog/</loc></url>
+  <url><loc>{{ site.base_url }}/photography/</loc></url>
+  <url><loc>{{ site.base_url }}/music/</loc></url>
   <url><loc>{{ site.base_url }}/projects/</loc></url>
   <url><loc>{{ site.base_url }}/cv/</loc></url>
   <url><loc>{{ site.base_url }}/about/</loc></url>

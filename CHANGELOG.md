@@ -16,6 +16,9 @@ All notable changes to this project will be documented in this file.
 - Switched Leaflet world map tiles from CartoDB to API-key-free OpenStreetMap tiles with CSS dark-mode styling.
 
 ### Added
+- Dedicated `/music/` page (`content/music.yaml`, `templates/music.html`) linked to YouTube Music (`@travelacorn`) and `/photography/` portfolio (`content/photography.yaml`, `templates/photography.html`, native `<dialog>` lightbox in `photo-lightbox.js`, and `make sync-photos` automated WebP + R2 ingestion pipeline).
+- Pure Markdown rendering in `SiteRenderer` for new blog posts and `.pages.yml` for browser-based editing via Pages CMS.
+- Reorganized top-level navigation by theme (`Travel`, `Photography`, `Music`, `Software`, `CV`, `About`).
 - LaTeX CV module (`cv/` using Awesome-CV, `src/sitebuilder/cv/compiler.py`, `make cv` / `sitebuilder build-cv`, `cv/README.md`, `tests/test_cv.py`) and automatic XeLaTeX compilation in `.github/workflows/deploy.yml` so pushing updates to `cv/resume/*.tex` automatically refreshes the downloadable `/assets/cv.pdf`.
 - Interactive dark-themed Leaflet world map (`blog-map.js` + `LocationResolver` + `/blog/map-data.json`) pinning Travel Acorn posts by destination with click-to-filter integration.
 - Updated CV page (`content/pages/cv.md` + high-contrast Dimension styling + latest `/assets/cv.pdf`) from the November 2026 CV PDF.

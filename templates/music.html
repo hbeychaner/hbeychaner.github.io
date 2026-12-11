@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Music — {{ site.title }}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Original music and recordings by {{ site.author_name }} on YouTube Music." />
+		<meta name="robots" content="noai, noimageai" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/site.css" />
+	</head>
+	<body>
+		<div class="page-shell">
+			<header class="top-nav">
+				<a href="/" class="top-nav-brand">{{ site.title }}</a>
+				<ul class="top-nav-links">
+					<li><a href="/">Home</a></li>
+					<li><a href="/blog/">Travel</a></li>
+					<li><a href="/photography/">Photography</a></li>
+					<li><a href="/music/">Music</a></li>
+					<li><a href="/projects/">Software</a></li>
+					<li><a href="/cv/">CV</a></li>
+					<li><a href="/about/">About</a></li>
+				</ul>
+			</header>
+
+			<main class="glass-panel">
+				<h1 class="major">Music</h1>
+				{% if music.bio %}
+				<p class="hub-intro-note">{{ music.bio }}</p>
+				{% endif %}
+
+				<ul class="actions">
+					<li>
+						<a href="{{ music.channel_url }}" class="button primary icon brands fa-youtube" target="_blank" rel="noopener noreferrer">
+							Listen on YouTube Music (@travelacorn)
+						</a>
+					</li>
+				</ul>
+
+				{% if music.tracks %}
+				<div class="card-grid">
+					{% for track in music.tracks %}
+					<article class="project-card">
+						<h3>{{ track.title }}</h3>
+						{% if track.year %}
+						<div class="project-tagline">{{ track.year }}</div>
+						{% endif %}
+						{% if track.description %}
+						<p class="project-desc">{{ track.description }}</p>
+						{% endif %}
+						{% if track.youtube_embed_id %}
+						<div class="video-embed">
+							<iframe
+								src="https://www.youtube-nocookie.com/embed/{{ track.youtube_embed_id }}"
+								title="{{ track.title }}"
+								loading="lazy"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+								allowfullscreen
+							></iframe>
+						</div>
+						{% endif %}
+						{% if track.tags %}
+						<div class="chip-row">
+							{% for tag in track.tags %}
+							<span class="chip">{{ tag }}</span>
+							{% endfor %}
+						</div>
+						{% endif %}
+						<ul class="actions">
+							<li>
+								<a href="{{ track.youtube_music_url }}" class="button small" target="_blank" rel="noopener noreferrer">
+									Open in YouTube Music
+								</a>
+							</li>
+						</ul>
+					</article>
+					{% endfor %}
+				</div>
+				{% endif %}
+			</main>
+
+			<footer id="footer">
+				<p class="copyright">&copy; {{ current_year }} {{ site.author_name }}. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+			</footer>
+		</div>
+
+		<div id="bg"></div>
+	</body>
+</html>

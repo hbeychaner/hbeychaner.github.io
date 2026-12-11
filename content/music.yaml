@@ -1,0 +1,13 @@
+bio: >-
+  Original music and recordings released under @travelacorn on YouTube Music.
+channel_url: https://music.youtube.com/@travelacorn
+tracks:
+  - title: Latest Release on YouTube Music
+    year: "2026"
+    description: >-
+      Listen to my latest track on YouTube Music (@travelacorn). Add more tracks or
+      YouTube embed IDs anytime in content/music.yaml.
+    youtube_music_url: https://music.youtube.com/@travelacorn
+    tags:
+      - YouTube Music
+      - Original

@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Photography — {{ site.title }}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Photography portfolio by {{ site.author_name }}." />
+		<meta name="robots" content="noai, noimageai" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<link rel="stylesheet" href="/assets/css/site.css" />
+	</head>
+	<body>
+		<div class="page-shell">
+			<header class="top-nav">
+				<a href="/" class="top-nav-brand">{{ site.title }}</a>
+				<ul class="top-nav-links">
+					<li><a href="/">Home</a></li>
+					<li><a href="/blog/">Travel</a></li>
+					<li><a href="/photography/">Photography</a></li>
+					<li><a href="/music/">Music</a></li>
+					<li><a href="/projects/">Software</a></li>
+					<li><a href="/cv/">CV</a></li>
+					<li><a href="/about/">About</a></li>
+				</ul>
+			</header>
+
+			<main class="glass-panel">
+				<h1 class="major">Photography</h1>
+				{% if intro %}
+				<p class="hub-intro-note">{{ intro }}</p>
+				{% endif %}
+
+				{% if albums %}
+				{% for album in albums %}
+				<section class="photo-album">
+					<h2 class="photo-album-title">{{ album.title }}</h2>
+					{% if album.description %}
+					<p class="hub-intro-note">{{ album.description }}</p>
+					{% endif %}
+					<div class="photo-grid">
+						{% for photo in album.photos %}
+						<figure class="photo-card">
+							<button
+								type="button"
+								class="photo-trigger"
+								data-lightbox-src="{{ photo.image_url }}"
+								data-lightbox-title="{{ photo.title }}"
+								data-lightbox-meta="{{ photo.location }}{% if photo.location and photo.year %} &middot; {% endif %}{{ photo.year }}"
+								data-lightbox-caption="{{ photo.caption }}"
+								aria-label="Open {{ photo.title }}"
+							>
+								<img src="{{ photo.image_url }}" alt="{{ photo.title }}" loading="lazy" decoding="async" />
+							</button>
+							<figcaption class="photo-caption">
+								<strong>{{ photo.title }}</strong>
+								{% if photo.location %}<span>{{ photo.location }}</span>{% endif %}
+							</figcaption>
+						</figure>
+						{% endfor %}
+					</div>
+				</section>
+				{% endfor %}
+				{% else %}
+				<p class="hub-intro-note">
+					Portfolio galleries are being curated. Drop album folders into <code>data/photos/&lt;album&gt;/</code> and run <code>make sync-photos</code> to optimize to WebP, upload to Cloudflare R2, and publish here automatically.
+				</p>
+				{% endif %}
+			</main>
+
+			<footer id="footer">
+				<p class="copyright">&copy; {{ current_year }} {{ site.author_name }}. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+			</footer>
+		</div>
+
+		<dialog id="photo-lightbox" class="photo-lightbox" aria-label="Full-size photograph">
+			<div class="lightbox-frame">
+				<button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+				<img id="lightbox-img" src="" alt="" />
+				<div class="lightbox-info">
+					<div class="lightbox-text">
+						<strong id="lightbox-title"></strong>
+						<span id="lightbox-meta"></span>
+						<p id="lightbox-caption"></p>
+					</div>
+					<div class="lightbox-controls">
+						<button type="button" class="button small" id="lightbox-prev" aria-label="Previous photo">&larr;</button>
+						<button type="button" class="button small" id="lightbox-next" aria-label="Next photo">&rarr;</button>
+					</div>
+				</div>
+			</div>
+		</dialog>
+
+		<div id="bg"></div>
+		<script src="/assets/js/photo-lightbox.js" defer></script>
+	</body>
+</html>

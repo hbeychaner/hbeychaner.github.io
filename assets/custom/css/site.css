@@ -624,3 +624,129 @@ details[open] > .archive-summary .archive-summary-title::before {
     padding: 0.4rem 0.65rem !important;
     font-size: 0.72rem !important;
 }
+
+/* Photography Portfolio Grid & Native <dialog> Lightbox */
+.photo-album {
+    margin-bottom: 2.5rem;
+}
+
+.photo-album:last-child {
+    margin-bottom: 0;
+}
+
+.photo-album-title {
+    font-size: 1rem;
+    letter-spacing: 0.18rem;
+    margin-bottom: 1rem;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.1rem;
+}
+
+.photo-card {
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.photo-trigger {
+    all: unset;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.photo-trigger img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.photo-trigger:hover img {
+    transform: scale(1.03);
+}
+
+.photo-caption {
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+}
+
+.photo-caption span {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.74rem;
+}
+
+.photo-lightbox {
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    background: rgba(18, 21, 24, 0.96);
+    color: #ffffff;
+    max-width: min(92vw, 72rem);
+    max-height: 92vh;
+}
+
+.photo-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.lightbox-frame {
+    position: relative;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    all: unset;
+    cursor: pointer;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.2rem 0.5rem;
+}
+
+.lightbox-frame img {
+    max-width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+.lightbox-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.lightbox-text p {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.lightbox-controls {
+    display: flex;
+    gap: 0.5rem;
+}

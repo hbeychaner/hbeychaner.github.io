@@ -17,11 +17,12 @@ Personal hub for **Brandon Eychaner**, hosting the restored **Travel Acorn** blo
 ```bash
 uv sync
 make test
-make migrate     # Re-run WordPress WXR + media migration from data/raw/
-make sync-media  # Upload optimized assets/media/ to Cloudflare R2 (requires .env)
-make cv          # Compile cv/resume.tex to assets/custom/cv.pdf locally
-make build       # Render dist/
-make serve       # Preview locally at http://localhost:8000
+make migrate      # Re-run WordPress WXR + media migration from data/raw/
+make sync-media   # Upload optimized assets/media/ to Cloudflare R2 (requires .env)
+make sync-photos  # Optimize data/photos/<album>/ -> WebP, update photography.yaml, upload to R2
+make cv           # Compile cv/resume.tex to assets/custom/cv.pdf locally
+make build        # Render dist/
+make serve        # Preview locally at http://localhost:8000
 ```
 
 `make test` runs Ruff lint & format checks, Pyright strict type checking, and Pytest with Pydantic v2 deprecation warnings promoted to errors.

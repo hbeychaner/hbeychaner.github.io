@@ -2,22 +2,28 @@
 
 import json
 import math
+import re
 import shutil
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+import markdown
 from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel
 
 from sitebuilder.config import SiteBuilderConfig
-from sitebuilder.domain import ContentDocument, ContentKind, Continent, GeoLocation
+from sitebuilder.domain import ContentDocument, ContentKind, Continent, GeoLocation, PhotoAlbum
 from sitebuilder.geo import LocationResolver
 from sitebuilder.ingest import ContentStore
-from sitebuilder.render.project_loader import ProjectLoader
+from sitebuilder.render.project_loader import MusicLoader, PhotographyLoader, ProjectLoader
 
 _WORDS_PER_MINUTE = 220
+_HTML_BLOCK_START_RE = re.compile(
+    r"^\s*<(?:p|div|figure|blockquote|ul|ol|h[1-6]|table|hr|pre|iframe|video|section|article)\b",
+    re.IGNORECASE,
+)
 
 
 class PostView(BaseModel):
@@ -100,11 +106,15 @@ class SiteRenderer:
         config: SiteBuilderConfig,
         store: ContentStore,
         project_loader: ProjectLoader,
+        music_loader: MusicLoader,
+        photography_loader: PhotographyLoader,
         location_resolver: LocationResolver,
     ) -> None:
         self._config = config
         self._store = store
         self._project_loader = project_loader
+        self._music_loader = music_loader
+        self._photography_loader = photography_loader
         self._location_resolver = location_resolver
 
     def build(self) -> BuildSummary:
@@ -122,6 +132,11 @@ class SiteRenderer:
         raw_posts = self._store.load_all(ContentKind.POST)
         raw_pages = self._store.load_all(ContentKind.PAGE)
         projects = self._project_loader.load(self._config.paths.content_dir / "projects.yaml")
+        music = self._music_loader.load(self._config.paths.content_dir / "music.yaml")
+        photography = self._photography_loader.load(
+            self._config.paths.content_dir / "photography.yaml"
+        )
+        rewritten_albums = [self._rewrite_album_urls(album) for album in photography.albums]
 
         post_views = [self._to_post_view(doc) for doc in raw_posts]
         map_pins = self._build_map_pins(post_views)
@@ -161,6 +176,30 @@ class SiteRenderer:
             projects_dir / "index.html",
             site=self._config.site,
             projects=projects.projects,
+            current_year=current_year,
+        )
+
+        music_dir = dist / "music"
+        music_dir.mkdir(parents=True, exist_ok=True)
+        self._render_file(
+            env,
+            "music.html",
+            music_dir / "index.html",
+            site=self._config.site,
+            music=music,
+            current_year=current_year,
+        )
+
+        photo_dir = dist / "photography"
+        photo_dir.mkdir(parents=True, exist_ok=True)
+        self._render_file(
+            env,
+            "photography.html",
+            photo_dir / "index.html",
+            site=self._config.site,
+            intro=photography.intro,
+            albums=rewritten_albums,
+            total_photos=sum(len(a.photos) for a in rewritten_albums),
             current_year=current_year,
         )
 
@@ -277,12 +316,13 @@ class SiteRenderer:
     def _to_post_view(self, doc: ContentDocument) -> PostView:
         fm = doc.frontmatter
         year = fm.published_at.strftime("%Y")
-        plain = BeautifulSoup(doc.body_html, "lxml").get_text(" ", strip=True)
+        rendered_body = self._render_body_html(doc.body_html)
+        plain = BeautifulSoup(rendered_body, "lxml").get_text(" ", strip=True)
         words = len(plain.split())
         reading_minutes = max(1, math.ceil(words / _WORDS_PER_MINUTE))
         geo = fm.location or self._location_resolver.resolve(fm.tags, fm.title, fm.slug)
         featured = self._rewrite_media_url(fm.featured_image)
-        body_html = self._rewrite_media_html(doc.body_html)
+        body_html = self._rewrite_media_html(rendered_body)
         return PostView(
             title=fm.title,
             slug=fm.slug,
@@ -300,6 +340,21 @@ class SiteRenderer:
             reading_minutes=reading_minutes,
             body_html=body_html,
         )
+
+    def _render_body_html(self, raw_body: str) -> str:
+        stripped = raw_body.strip()
+        if not stripped or _HTML_BLOCK_START_RE.match(stripped):
+            return stripped
+        return markdown.markdown(stripped, extensions=["extra", "smarty"])
+
+    def _rewrite_album_urls(self, album: PhotoAlbum) -> PhotoAlbum:
+        updated = [
+            photo.model_copy(
+                update={"image_url": self._rewrite_media_url(photo.image_url) or photo.image_url}
+            )
+            for photo in album.photos
+        ]
+        return album.model_copy(update={"photos": updated})
 
     def _rewrite_media_url(self, url: str | None) -> str | None:
         if url is None:
