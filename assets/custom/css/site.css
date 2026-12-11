@@ -726,8 +726,7 @@ details[open] > .archive-summary .archive-summary-title::before {
     z-index: 2;
 }
 
-.carousel-btn {
-    pointer-events: auto;
+button.carousel-btn {
     all: unset;
     box-sizing: border-box;
     pointer-events: auto;
@@ -742,22 +741,23 @@ details[open] > .archive-summary .archive-summary-title::before {
     color: #ffffff;
     background: rgba(15, 18, 22, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: none;
     cursor: pointer;
     touch-action: manipulation;
     transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
-.carousel-btn:hover:not(:disabled) {
+button.carousel-btn:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.2);
     transform: scale(1.06);
 }
 
-.carousel-btn:focus-visible {
+button.carousel-btn:focus-visible {
     outline: 2px solid #9cd6f0;
     outline-offset: 2px;
 }
 
-.carousel-btn:disabled {
+button.carousel-btn:disabled {
     opacity: 0.22;
     cursor: default;
 }
@@ -795,19 +795,28 @@ details[open] > .archive-summary .archive-summary-title::before {
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.photo-trigger {
+button.photo-trigger {
     all: unset;
     display: block;
+    padding: 0;
+    margin: 0;
+    height: auto;
+    line-height: 0;
+    box-shadow: none;
     cursor: zoom-in;
     overflow: hidden;
 }
 
-.photo-trigger:focus-visible {
+button.photo-trigger:hover {
+    background: transparent;
+}
+
+button.photo-trigger:focus-visible {
     outline: 2px solid #9cd6f0;
     outline-offset: -2px;
 }
 
-.photo-trigger img {
+button.photo-trigger img {
     height: 23rem;
     width: auto;
     max-width: 82vw;
@@ -817,13 +826,13 @@ details[open] > .archive-summary .archive-summary-title::before {
 }
 
 @media screen and (max-width: 736px) {
-    .photo-trigger img {
+    button.photo-trigger img {
         height: 15.5rem;
         max-width: 86vw;
     }
 }
 
-.photo-trigger:hover img {
+button.photo-trigger:hover img {
     transform: scale(1.025);
 }
 
@@ -850,16 +859,17 @@ details[open] > .archive-summary .archive-summary-title::before {
     gap: 0.85rem;
 }
 
-.lightbox-close {
+button.lightbox-close {
+    all: unset;
     position: absolute;
     top: 0.6rem;
     right: 0.75rem;
-    all: unset;
     cursor: pointer;
     font-size: 1.75rem;
     line-height: 1;
     color: rgba(255, 255, 255, 0.85);
     padding: 0.2rem 0.5rem;
+    box-shadow: none;
 }
 
 .lightbox-frame img {

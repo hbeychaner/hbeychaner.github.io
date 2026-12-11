@@ -120,9 +120,13 @@ class SiteRenderer:
     def build(self) -> BuildSummary:
         """Render the complete static site into config.paths.dist_dir."""
         dist = self._config.paths.dist_dir
-        if dist.exists():
-            shutil.rmtree(dist)
         dist.mkdir(parents=True, exist_ok=True)
+        # Clear children in-place so an active local preview server keeps the same directory inode.
+        for child in dist.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
 
         env = Environment(
             loader=FileSystemLoader(str(self._config.paths.templates_dir)),
