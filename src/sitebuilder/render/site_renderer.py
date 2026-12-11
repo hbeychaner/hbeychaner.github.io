@@ -5,7 +5,6 @@ import math
 import shutil
 from collections import Counter
 from datetime import UTC, datetime
-from email.utils import format_datetime
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -13,7 +12,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from pydantic import BaseModel
 
 from sitebuilder.config import SiteBuilderConfig
-from sitebuilder.domain import ContentDocument, ContentKind
+from sitebuilder.domain import ContentDocument, ContentKind, GeoLocation
+from sitebuilder.geo import LocationResolver
 from sitebuilder.ingest import ContentStore
 from sitebuilder.render.project_loader import ProjectLoader
 
@@ -29,19 +29,42 @@ class PostView(BaseModel):
     year: str
     iso_date: str
     date_display: str
-    rfc822_date: str
     excerpt: str
     featured_image: str | None
+    location_label: str | None = None
+    location_country: str | None = None
+    location: GeoLocation | None = None
     categories: list[str]
     tags: list[str]
     reading_minutes: int
     body_html: str
 
 
+class MapPostItem(BaseModel):
+    """Compact post entry attached to a map pin."""
+
+    title: str
+    url: str
+    date: str
+    excerpt: str
+    thumb: str | None = None
+
+
+class MapPin(BaseModel):
+    """Aggregated map pin for a city or country."""
+
+    label: str
+    country: str
+    lat: float
+    lng: float
+    posts: list[MapPostItem]
+
+
 class BuildSummary(BaseModel):
     """Summary metrics produced by SiteRenderer.build()."""
 
     post_count: int
+    mapped_post_count: int
     page_count: int
     project_count: int
     dist_dir: Path
@@ -55,10 +78,12 @@ class SiteRenderer:
         config: SiteBuilderConfig,
         store: ContentStore,
         project_loader: ProjectLoader,
+        location_resolver: LocationResolver,
     ) -> None:
         self._config = config
         self._store = store
         self._project_loader = project_loader
+        self._location_resolver = location_resolver
 
     def build(self) -> BuildSummary:
         """Render the complete static site into config.paths.dist_dir."""
@@ -77,6 +102,10 @@ class SiteRenderer:
         projects = self._project_loader.load(self._config.paths.content_dir / "projects.yaml")
 
         post_views = [self._to_post_view(doc) for doc in raw_posts]
+        map_pins = self._build_map_pins(post_views)
+        mapped_count = sum(1 for p in post_views if p.location is not None)
+        countries = sorted({p.location_country for p in post_views if p.location_country})
+
         cv_page = next((p for p in raw_pages if p.frontmatter.slug == "cv"), None)
         has_cv_pdf = self._copy_static_assets(dist)
 
@@ -97,6 +126,7 @@ class SiteRenderer:
             site=self._config.site,
             featured_posts=post_views[:6],
             total_posts=len(post_views),
+            total_countries=len(countries),
             year_span=year_span,
             projects=projects.projects,
             cv_page=cv_page,
@@ -113,6 +143,9 @@ class SiteRenderer:
             site=self._config.site,
             posts=post_views,
             total_posts=len(post_views),
+            mapped_posts=mapped_count,
+            total_locations=len(map_pins),
+            total_countries=len(countries),
             year_span=year_span,
             years=years,
             top_tags=top_tags,
@@ -125,6 +158,7 @@ class SiteRenderer:
                 "url": p.url,
                 "year": p.year,
                 "date": p.date_display,
+                "location": p.location_label,
                 "tags": p.tags,
                 "excerpt": p.excerpt,
             }
@@ -132,6 +166,10 @@ class SiteRenderer:
         ]
         (blog_dir / "search-index.json").write_text(
             json.dumps(search_index, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        (blog_dir / "map-data.json").write_text(
+            json.dumps([pin.model_dump(mode="json") for pin in map_pins], ensure_ascii=False),
             encoding="utf-8",
         )
 
@@ -160,21 +198,21 @@ class SiteRenderer:
         )
         self._render_file(
             env,
-            "feed.xml",
-            dist / "feed.xml",
-            site=self._config.site,
-            posts=post_views[:30],
-        )
-        self._render_file(
-            env,
             "sitemap.xml",
             dist / "sitemap.xml",
             site=self._config.site,
             posts=post_views,
         )
+        self._render_file(
+            env,
+            "robots.txt",
+            dist / "robots.txt",
+            site=self._config.site,
+        )
 
         return BuildSummary(
             post_count=len(post_views),
+            mapped_post_count=mapped_count,
             page_count=len(raw_pages),
             project_count=len(projects.projects),
             dist_dir=dist,
@@ -186,6 +224,7 @@ class SiteRenderer:
         plain = BeautifulSoup(doc.body_html, "lxml").get_text(" ", strip=True)
         words = len(plain.split())
         reading_minutes = max(1, math.ceil(words / _WORDS_PER_MINUTE))
+        geo = fm.location or self._location_resolver.resolve(fm.tags, fm.title, fm.slug)
         return PostView(
             title=fm.title,
             slug=fm.slug,
@@ -193,14 +232,42 @@ class SiteRenderer:
             year=year,
             iso_date=fm.published_at.strftime("%Y-%m-%d"),
             date_display=fm.published_at.strftime("%b %d, %Y"),
-            rfc822_date=format_datetime(fm.published_at),
             excerpt=fm.excerpt,
             featured_image=fm.featured_image,
+            location_label=geo.label if geo else None,
+            location_country=geo.country if geo else None,
+            location=geo,
             categories=fm.categories,
             tags=fm.tags,
             reading_minutes=reading_minutes,
             body_html=doc.body_html,
         )
+
+    def _build_map_pins(self, posts: list[PostView]) -> list[MapPin]:
+        grouped: dict[str, MapPin] = {}
+        for post in posts:
+            if post.location is None:
+                continue
+            key = post.location.label
+            item = MapPostItem(
+                title=post.title,
+                url=post.url,
+                date=post.date_display,
+                excerpt=post.excerpt,
+                thumb=post.featured_image,
+            )
+            pin = grouped.get(key)
+            if pin is None:
+                grouped[key] = MapPin(
+                    label=post.location.label,
+                    country=post.location.country,
+                    lat=post.location.latitude,
+                    lng=post.location.longitude,
+                    posts=[item],
+                )
+            else:
+                pin.posts.append(item)
+        return sorted(grouped.values(), key=lambda p: len(p.posts), reverse=True)
 
     def _copy_static_assets(self, dist: Path) -> bool:
         assets_root = self._config.paths.assets_dir
@@ -218,6 +285,9 @@ class SiteRenderer:
         media_dir = assets_root / "media"
         if media_dir.exists():
             shutil.copytree(media_dir, dist / "assets" / "media", dirs_exist_ok=True)
+
+        if (dist / "assets" / "cv.pdf").exists():
+            return True
 
         cv_pdf = self._find_cv_pdf()
         if cv_pdf is not None:

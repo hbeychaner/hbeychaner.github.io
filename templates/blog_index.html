@@ -4,10 +4,11 @@
 		<title>{{ site.blog_title }} Archive — {{ site.title }}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Complete {{ site.blog_title }} travel blog archive ({{ total_posts }} posts)." />
+		<meta name="description" content="Interactive world map and complete {{ site.blog_title }} travel blog archive ({{ total_posts }} posts)." />
+		<meta name="robots" content="noai, noimageai" />
 		<link rel="stylesheet" href="/assets/css/main.css" />
 		<link rel="stylesheet" href="/assets/css/site.css" />
-		<link rel="alternate" type="application/rss+xml" title="{{ site.blog_title }} RSS" href="/feed.xml" />
+		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 	</head>
 	<body>
 		<div class="page-shell">
@@ -25,8 +26,16 @@
 			<main class="glass-panel">
 				<h1 class="major">{{ site.blog_title }} Archive</h1>
 				<p class="hub-intro-note">
-					{{ total_posts }} dispatches spanning {{ year_span }}. Filter by keyword, year, or tag.
+					{{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries ({{ mapped_posts }} posts pinned across {{ total_locations }} destinations). Click any pin on the map to explore posts from that place, or filter below.
 				</p>
+
+				<section class="map-section" aria-label="Interactive travel map">
+					<div id="travel-map" class="travel-map" role="region" aria-label="World map of blog post locations"></div>
+					<div id="map-filter-banner" class="map-filter-banner" hidden>
+						<span id="map-filter-label"></span>
+						<button type="button" id="clear-map-filter" class="button small">Show all locations</button>
+					</div>
+				</section>
 
 				<div class="filter-bar">
 					<input type="search" id="blog-search" placeholder="Search posts, places, or tags..." aria-label="Search blog posts" />
@@ -56,6 +65,8 @@
 						data-title="{{ post.title }}"
 						data-excerpt="{{ post.excerpt }}"
 						data-year="{{ post.year }}"
+						data-location="{{ post.location_label or '' }}"
+						data-country="{{ post.location_country or '' }}"
 						data-tags="{{ post.tags | join(',') }}"
 					>
 						{% if post.featured_image %}
@@ -64,7 +75,10 @@
 						</a>
 						{% endif %}
 						<div class="post-card-body">
-							<div class="post-meta">{{ post.date_display }} &middot; {{ post.reading_minutes }} min read</div>
+							<div class="post-meta">
+								{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
+								{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
+							</div>
 							<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
 							<p class="post-excerpt">{{ post.excerpt }}</p>
 							{% if post.tags %}
@@ -87,6 +101,8 @@
 		</div>
 
 		<div id="bg"></div>
+		<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 		<script src="/assets/js/blog-filter.js" defer></script>
+		<script src="/assets/js/blog-map.js" defer></script>
 	</body>
 </html>

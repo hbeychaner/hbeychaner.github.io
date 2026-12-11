@@ -1,6 +1,6 @@
 # hbeychaner.github.io
 
-Personal hub for **Harold Eychaner**, hosting the restored **Travel Acorn** blog archive, **CV**, and personal projects (**Ubi**, **CongressTracker**, **Czech Grocery Tracking**), built with the [HTML5 UP Dimension](https://html5up.net/dimension) template (CC BY 3.0) and a strongly typed Python 3.13 static site builder.
+Personal hub for **Brandon Eychaner**, hosting the restored **Travel Acorn** blog archive (with an interactive world map), **CV**, and personal projects (**Ubi**, **CongressTracker**, **Czech Grocery Tracking**), built with the [HTML5 UP Dimension](https://html5up.net/dimension) template (CC BY 3.0) and a strongly typed Python 3.13 static site builder.
 
 ## Architecture
 

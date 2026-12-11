@@ -52,6 +52,15 @@ class WxrExport(BaseModel):
     attachments: list[WxrAttachment] = Field(default_factory=list[WxrAttachment])
 
 
+class GeoLocation(BaseModel):
+    """Geographic coordinates and display label for a blog post."""
+
+    label: str
+    country: str
+    latitude: float
+    longitude: float
+
+
 class ContentFrontmatter(BaseModel):
     """YAML frontmatter stored at the top of migrated content files."""
 
@@ -64,6 +73,7 @@ class ContentFrontmatter(BaseModel):
     tags: list[str] = Field(default_factory=list)
     excerpt: str = ""
     featured_image: str | None = None
+    location: GeoLocation | None = None
     legacy_url: str = ""
     draft: bool = False
 

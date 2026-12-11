@@ -39,33 +39,42 @@ def test_site_renderer_builds_hub_archive_and_posts(tmp_path: Path) -> None:
     container.store.write_document(
         ContentDocument(
             frontmatter=ContentFrontmatter(
-                title="Prague Morning",
-                slug="prague-morning",
+                title="Osaka Ramen",
+                slug="osaka-ramen",
                 kind=ContentKind.POST,
                 published_at=datetime(2017, 7, 1, 9, 0, tzinfo=UTC),
-                author="Harold Eychaner",
+                author="Brandon Eychaner",
                 categories=["travel"],
-                tags=["czechia", "prague"],
-                excerpt="Early walk over Charles Bridge.",
+                tags=["japan", "osaka"],
+                excerpt="Late-night ramen in Osaka.",
             ),
-            body_html="<p>Charles Bridge at sunrise.</p>",
+            body_html="<p>Best ramen in Osaka.</p>",
         )
     )
 
     summary = container.renderer.build()
     assert summary.post_count == 1
+    assert summary.mapped_post_count == 1
     assert summary.project_count == 1
 
     index_html = (tmp_path / "dist" / "index.html").read_text(encoding="utf-8")
-    assert "Harold Eychaner" in index_html
+    assert "Brandon Eychaner" in index_html
+    assert "linkedin.com/in/haroldeychaner" in index_html
+    assert "feed.xml" not in index_html
     assert "Ubi" in index_html
     assert "polyglot" not in index_html.lower()
 
-    post_html = (tmp_path / "dist" / "blog" / "2017" / "prague-morning" / "index.html").read_text(
+    post_html = (tmp_path / "dist" / "blog" / "2017" / "osaka-ramen" / "index.html").read_text(
         encoding="utf-8"
     )
-    assert "Charles Bridge at sunrise." in post_html
+    assert "Best ramen in Osaka." in post_html
+    assert "Osaka, Japan" in post_html
     assert (tmp_path / "dist" / "blog" / "search-index.json").exists()
-    assert (tmp_path / "dist" / "feed.xml").exists()
+    assert (tmp_path / "dist" / "blog" / "map-data.json").exists()
+    assert not (tmp_path / "dist" / "feed.xml").exists()
     assert (tmp_path / "dist" / "sitemap.xml").exists()
     assert (tmp_path / "dist" / "404.html").exists()
+
+    robots = (tmp_path / "dist" / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: GPTBot" in robots
+    assert "Disallow: /assets/cv.pdf" in robots

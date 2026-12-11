@@ -5,6 +5,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="{{ post.excerpt }}" />
+		<meta name="robots" content="noai, noimageai" />
 		<link rel="stylesheet" href="/assets/css/main.css" />
 		<link rel="stylesheet" href="/assets/css/site.css" />
 	</head>
@@ -23,6 +24,7 @@
 			<article class="glass-panel">
 				<div class="post-meta">
 					{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
+					{% if post.location_label %} &middot; <a href="/blog/?location={{ post.location_label | urlencode }}">{{ post.location_label }}</a>{% endif %}
 					{% if post.categories %} &middot; {{ post.categories | join(', ') }}{% endif %}
 				</div>
 				<h1 class="major">{{ post.title }}</h1>

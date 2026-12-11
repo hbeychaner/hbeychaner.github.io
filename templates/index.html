@@ -10,9 +10,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content="{{ site.tagline }}" />
+		<meta name="robots" content="noai, noimageai" />
 		<link rel="stylesheet" href="/assets/css/main.css" />
 		<link rel="stylesheet" href="/assets/css/site.css" />
-		<link rel="alternate" type="application/rss+xml" title="{{ site.blog_title }} RSS" href="/feed.xml" />
 		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
 	</head>
 	<body class="is-preload">
@@ -29,7 +29,7 @@
 					<div class="inner">
 						<h1>{{ site.title }}</h1>
 						<p>{{ site.tagline }}<br />
-						Home of the <a href="/blog/">{{ site.blog_title }}</a> travel archive ({{ total_posts }} posts).</p>
+						Home of the <a href="/blog/">{{ site.blog_title }}</a> travel archive ({{ total_posts }} posts across {{ total_countries }} countries).</p>
 					</div>
 				</div>
 				<nav aria-label="Primary navigation">
@@ -49,11 +49,10 @@
 				<article id="blog">
 					<h2 class="major">{{ site.blog_title }} Blog</h2>
 					<p class="hub-intro-note">
-						Stories and photography from {{ total_posts }} dispatches spanning {{ year_span }}.
+						Stories and photography from {{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries.
 					</p>
 					<ul class="actions">
-						<li><a href="/blog/" class="button primary">Browse All {{ total_posts }} Posts</a></li>
-						<li><a href="/feed.xml" class="button">RSS Feed</a></li>
+						<li><a href="/blog/" class="button primary icon solid fa-map-marked-alt">Explore World Map &amp; Archive</a></li>
 					</ul>
 					<div class="card-grid">
 						{% for post in featured_posts %}
@@ -62,7 +61,9 @@
 							<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" fetchpriority="low" />
 							{% endif %}
 							<div class="post-card-body">
-								<div class="post-meta">{{ post.date_display }}</div>
+								<div class="post-meta">
+									{{ post.date_display }}{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
+								</div>
 								<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
 								<p class="post-excerpt">{{ post.excerpt }}</p>
 								<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
@@ -125,14 +126,17 @@
 				<article id="about">
 					<h2 class="major">About &amp; Contact</h2>
 					<p>
-						Hi, I'm <strong>{{ site.author_name }}</strong> — a software engineer and computational
-						linguist based in Prague. This site brings together my personal software projects
-						and the restored <em>{{ site.blog_title }}</em> travel blog archive.
+						Hi, I'm <strong>{{ site.author_name }}</strong> — a Staff AI Engineer and computational
+						linguist based in Prague, Czechia. This site brings together my personal software projects,
+						CV, and the restored <em>{{ site.blog_title }}</em> travel blog archive.
+					</p>
+					<p>
+						The easiest way to reach me is via LinkedIn or GitHub below.
 					</p>
 					<ul class="icons">
-						<li><a href="https://github.com/hbeychaner" class="icon brands fa-github" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
+						<li><a href="{{ site.linkedin_url }}" class="icon brands fa-linkedin-in" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
+						<li><a href="{{ site.github_url }}" class="icon brands fa-github" target="_blank" rel="noopener noreferrer"><span class="label">GitHub</span></a></li>
 						<li><a href="/blog/" class="icon solid fa-globe-europe"><span class="label">Travel Blog</span></a></li>
-						<li><a href="/feed.xml" class="icon solid fa-rss"><span class="label">RSS</span></a></li>
 					</ul>
 				</article>
 

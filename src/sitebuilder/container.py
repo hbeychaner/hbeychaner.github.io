@@ -1,6 +1,7 @@
 """Dependency injection composition root for the sitebuilder CLI and services."""
 
 from sitebuilder.config import SiteBuilderConfig, get_config
+from sitebuilder.geo import LocationResolver
 from sitebuilder.ingest import BloggerParser, ContentCleaner, ContentStore, WxrParser
 from sitebuilder.media import ImageOptimizer, MigrationService
 from sitebuilder.render import ProjectLoader, SiteRenderer
@@ -17,6 +18,7 @@ class Container:
         self.store = ContentStore(self.config.paths.content_dir)
         self.optimizer = ImageOptimizer(self.config.media)
         self.project_loader = ProjectLoader()
+        self.location_resolver = LocationResolver()
         self.migration_service = MigrationService(
             config=self.config,
             parser=self.parser,
@@ -29,4 +31,5 @@ class Container:
             config=self.config,
             store=self.store,
             project_loader=self.project_loader,
+            location_resolver=self.location_resolver,
         )

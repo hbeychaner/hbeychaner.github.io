@@ -10,6 +10,7 @@ from sitebuilder.domain.enums import (
 from sitebuilder.domain.models import (
     ContentDocument,
     ContentFrontmatter,
+    GeoLocation,
     MediaAsset,
     MediaAuditReport,
     MediaResolution,
@@ -24,6 +25,7 @@ __all__ = [
     "ContentDocument",
     "ContentFrontmatter",
     "ContentKind",
+    "GeoLocation",
     "MediaAsset",
     "MediaAuditReport",
     "MediaKind",

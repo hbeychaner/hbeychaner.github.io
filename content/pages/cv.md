@@ -2,92 +2,284 @@
 title: CV
 slug: cv
 kind: page
-published_at: '2016-09-25T19:55:35Z'
-author: acorn
+published_at: '2026-11-06T00:00:00Z'
+author: Brandon Eychaner
 categories: []
 tags: []
-excerpt: Oct. 2018 - Present Appen U.S. English Linguist Aug. 2017 - May 2018 University
-  of Iowa, Department of Linguistics Graduate Teaching Assistant, English as a Foreign
-  Language (Oral Skills, Reading) Sept. 2016 - Jan. 2017…
+excerpt: Staff AI Engineer & Computational Linguist based in Prague, Czechia.
 featured_image: null
 legacy_url: https://travelacorn.cz/cv/
 draft: false
 ---
 
-<div class="panel-layout" id="pl-8698"><div class="panel-grid panel-has-style" data-style='{"id":"#education","background_display":"tile","row_stretch":"full-stretched"}' id="pg-8698-0"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-0" data-stretch-type="full-stretched" id="education"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-0-0"><div class="so-panel widget widget_sow-hero panel-first-child" data-index="0" data-style='{"background_image_attachment":false,"background_display":"parallax"}' id="panel-8698-0-0-0"></div><div class="so-panel widget widget_nav_menu panel-last-child" data-index="1" data-style='{"background_display":"tile","link_color":"#1e73be"}' id="panel-8698-0-0-1"></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"padding":"75px 0px","background":"#eeeeee","background_display":"center","bottom_margin":"0px","row_stretch":"full"}' id="pg-8698-1"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-1" data-stretch-type="full"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-1-0"><div class="so-panel widget widget_sow-headline panel-first-child" data-index="2" data-style='{"padding":"0px 100px 0px 100px","background_display":"tile"}' id="panel-8698-1-0-0"><div class="panel-widget-style panel-widget-style-for-8698-1-0-0"></div></div><div class="so-panel widget widget_sow-features panel-last-child" data-index="3" data-style='{"background_image_attachment":false,"background_display":"tile"}' id="panel-8698-1-0-1"></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"id":"#research","padding":"75px 0px","background":"#ffffff","background_display":"center","bottom_margin":"0px","row_stretch":"full"}' id="pg-8698-2"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-2" data-stretch-type="full" id="research"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-2-0"><div class="so-panel widget widget_sow-headline panel-first-child" data-index="4" data-style='{"padding":"0px 100px 0px 100px","background_display":"tile"}' id="panel-8698-2-0-0"><div class="panel-widget-style panel-widget-style-for-8698-2-0-0"></div></div><div class="so-panel widget widget_sow-features panel-last-child" data-index="5" data-style='{"background_display":"tile"}' id="panel-8698-2-0-1"></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"id":"work","padding":"75px 0px","background":"#eeeeee","background_display":"center","bottom_margin":"0px","row_stretch":"full"}' id="pg-8698-3"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-3" data-stretch-type="full" id="work"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-3-0"><div class="so-panel widget widget_sow-headline panel-first-child" data-index="6" data-style='{"padding":"0px 100px 0px 100px","background_display":"tile"}' id="panel-8698-3-0-0"><div class="panel-widget-style panel-widget-style-for-8698-3-0-0"></div></div><div class="so-panel widget widget_sow-editor panel-last-child" data-index="7" data-style='{"background_image_attachment":false,"background_display":"tile"}' id="panel-8698-3-0-1"><div class="so-widget-sow-editor so-widget-sow-editor-base">
-<div class="siteorigin-widget-tinymce textwidget">
-<ul>
-<li>Oct. 2018 - Present
-<ul>
-<li>Appen<br/>
-<span style="color: #ff0000;">U.S. English Linguist</span></li>
-</ul>
-</li>
-<li>Aug. 2017 - May 2018
-<ul>
-<li>University of Iowa, Department of Linguistics<br/>
-<span style="color: #ff0000;">Graduate Teaching Assistant, English as a Foreign Language (Oral Skills, Reading)</span></li>
-</ul>
-</li>
-<li>Sept. 2016 - Jan. 2017
-<ul>
-<li>Jiangxi Agricultural University, Department of Languages<br/>
-<span style="color: #ff0000;">Teacher of English as a Foreign Language</span></li>
-</ul>
-</li>
-<li>Oct. 2014 - Present
-<ul>
-<li><span style="color: #ff0000;">Independent Travel Consultant</span></li>
-</ul>
-</li>
-<li>Aug. 2015 - May 2016
-<ul>
-<li>University of Iowa, Department of Linguistics<br/>
-<span style="color: #ff0000;">Graduate Teaching Assistant, Language and Formal Reasoning</span></li>
-</ul>
-</li>
-<li>Oct. 2014 - Dec. 2014
-<ul>
-<li>General Dynamics Information Technology<br/>
-<span style="color: #ff0000;">Bilingual customer service representative</span></li>
-</ul>
-</li>
-<li>Dec. 2013 - Aug. 2014
-<ul>
-<li>La Fuente Mexican Restaurant<br/>
-<span style="color: #ff0000;">Waiter, serving staff</span></li>
-</ul>
-</li>
-<li>Jun. - Sep. 2013
-<ul>
-<li>CableOne<br/>
-<span style="color: #ff0000;">Cable and internet technician</span></li>
-</ul>
-</li>
-<li>2012-2013
-<ul>
-<li>Truman State University<br/>
-<span style="color: #ff0000;">Language tutor - Japanese, English, Spanish</span></li>
-</ul>
-</li>
-<li>2013
-<ul>
-<li>Truman State University<br/>
-<span style="color: #ff0000;">Teaching Assistant - Department of Linguistics</span></li>
-</ul>
-</li>
-<li>Jun. 2011 - Jun. 2013
-<ul>
-<li>Adair County Public Library<br/>
-<span style="color: #ff0000;">Circulation clerk</span></li>
-</ul>
-</li>
-</ul>
-</div>
-</div></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"id":"memberships","padding":"75px 0px","background":"#ffffff","background_display":"center","bottom_margin":"0px","row_stretch":"full"}' id="pg-8698-4"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-4" data-stretch-type="full" id="memberships"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-4-0"><div class="so-panel widget widget_sow-headline panel-first-child" data-index="8" data-style='{"padding":"0px 100px 0px 100px","background_display":"tile"}' id="panel-8698-4-0-0"><div class="panel-widget-style panel-widget-style-for-8698-4-0-0"></div></div><div class="so-panel widget widget_sow-features panel-last-child" data-index="9" data-style='{"background_display":"tile"}' id="panel-8698-4-0-1"></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"id":"volunteering","padding":"75px 0px","background":"#eeeeee","background_display":"center","bottom_margin":"0px","row_stretch":"full"}' id="pg-8698-5"><div class="siteorigin-panels-stretch panel-row-style panel-row-style-for-8698-5" data-stretch-type="full" id="volunteering"><div class="panel-grid-cell" data-weight="1" id="pgc-8698-5-0"><div class="so-panel widget widget_sow-headline panel-first-child" data-index="10" data-style='{"padding":"0px 100px 0px 100px","background_display":"tile"}' id="panel-8698-5-0-0"><div class="panel-widget-style panel-widget-style-for-8698-5-0-0"></div></div><div class="so-panel widget widget_sow-features panel-last-child" data-index="11" data-style='{"background_display":"tile"}' id="panel-8698-5-0-1"></div></div></div></div><div class="panel-grid panel-has-style" data-style='{"id":"about","background_display":"tile"}' id="pg-8698-6"><div class="panel-row-style panel-row-style-for-8698-6" id="about"><div class="panel-grid-cell" data-weight="0.5" id="pgc-8698-6-0"><div class="so-panel widget widget_sow-image panel-first-child panel-last-child" data-index="12" data-style='{"background_image_attachment":false,"background_display":"tile"}' id="panel-8698-6-0-0"></div></div><div class="panel-grid-cell" data-weight="0.5" id="pgc-8698-6-1"><div class="so-panel widget widget_sow-editor panel-first-child panel-last-child" data-index="13" data-style='{"background_image_attachment":false,"background_display":"tile"}' id="panel-8698-6-1-0"><div class="so-widget-sow-editor so-widget-sow-editor-base">
-<div class="siteorigin-widget-tinymce textwidget">
-<h2><span style="color: #ff0000;">Who I Am</span></h2>
-<span style="color: #000000;">I research how speakers modify the acoustic properties of their speech as a function of group identity and gender expression. Using recordings of spontaneous speech, I map vowel spaces and identify distinctive speech characteristics between groups, specifically with regard to gender expression and sexuality. 
-As an ESL Teacher, I often reconfigure curricula and develop new materials based on PPP methodology. I use my background in linguistics to make recommendations which are specific to the needs of students according to their first language and the target language. 
-As an avid world traveler, I have designed a personal website and travel blog to share my experiences and develop critical ethnographies to develop more accurate and nuanced descriptions of the cultures and places I visit-- namely, by including historical information and sociopolitical background.</span></div>
-</div></div></div></div></div></div>
+<section class="cv-section">
+  <p class="cv-subtitle">
+    <strong>Information Retrieval &middot; Natural Language Processing &middot; Generative AI &middot; Language Education &middot; International Travel</strong><br />
+    Prague, Czechia &middot; Citizenship: United States of America &middot; Permanent Resident: Czechia
+  </p>
+  <p>
+    Natural Language Processing expert with experience in AI Engineering, client engagement, and team leadership,
+    specializing in Python software development and NLP for search, corporate risk sensing, and document parsing.
+    Academic background in Linguistics (phonetics, research design, second language education, and how gender identity
+    affects language), paired with technical focus in machine learning, software development, RAG systems, NLP, and
+    extracting structured data from unstructured sources for data science and content drafting.
+  </p>
+
+  <dl class="cv-meta-grid">
+    <dt>Data Science</dt>
+    <dd>Large Language Models, Generative AI, document parsing, information retrieval, semantic search</dd>
+    <dt>Certifications</dt>
+    <dd>Teaching English as a Foreign Language (TEFL), AWS Cloud Practitioner</dd>
+    <dt>Tools</dt>
+    <dd>Python, Git, LLMs (spaCy, BERT, GPT, etc.), Azure, AWS, Terraform, VS Code, Elasticsearch/Kibana</dd>
+    <dt>Languages</dt>
+    <dd>English (native), Spanish (C1), French (B2), Norwegian (B1), Czech (A2), Chinese (A2), Japanese (A2)</dd>
+  </dl>
+</section>
+
+<section class="cv-section">
+  <h3>Skills &amp; Experience</h3>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Staff AI Engineer &mdash; Central IT, Custom Engineering</h4>
+        <div class="cv-org">Merck Sharp &amp; Dohme (MSD) &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">March 2026 &ndash; Present</span>
+    </div>
+    <ul>
+      <li>Developer on software solution project to automate document drafting and submission related to drug research and market availability.</li>
+      <li>Prototype lead for agentic approaches to content drafting, functional MCP servers, and connecting Gemini Enterprise to the software backend through a custom agent with MCP and OBO authentication.</li>
+      <li>Authored supporting SDKs for document parsing, RAG enablement, semantic chunking, indexing, and retrieval of relevant context for content drafting automation.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Associate Director &mdash; Generative AI Products, Human Health IT</h4>
+        <div class="cv-org">Merck Sharp &amp; Dohme (MSD) &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">March 2025 &ndash; March 2026</span>
+    </div>
+    <ul>
+      <li>Subject matter expert for proposals based on NLP and GenAI; provided Total Cost of Ownership estimates, solution architecture proposals, and best-practices thought leadership.</li>
+      <li>Product and technical lead for multi-tenancy application hosting platform in AWS based on Terraform and Python; led delivery teams, developed supporting applications, and delivered technical compliance documentation and user on-boarding guides.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Senior Specialist Lead &mdash; Natural Language Processing and Generative AI</h4>
+        <div class="cv-org">Deloitte Central Europe &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">September 2024 &ndash; February 2025</span>
+    </div>
+    <ul>
+      <li>Provided C-suite workshops and presentations on the functions and limitations of NLP and GenAI-based systems.</li>
+      <li>Lead subject matter expert for project proposals based on NLP and GenAI, including solution design and Cost of Ownership estimates.</li>
+      <li>Managed international teams of technical specialists, data scientists, and software developers; increased team profitability by more than 20%.</li>
+      <li>Led technical delivery of projects in information retrieval, document processing, structured data extraction from unstructured sources, and Generative AI; Python &amp; Azure web app development.</li>
+      <li>Hosted the joint Deloitte-AWS Generative AI-themed podcast, <em>The Generative Edge</em>.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Specialist Lead</h4>
+        <div class="cv-org">Deloitte Central Europe &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">September 2021 &ndash; August 2024</span>
+    </div>
+    <ul>
+      <li>Lead software developer for multilingual semantic search and document parsing + question-answer pipelines for Financial and Software clients.</li>
+      <li>Lead scientist on software engineering project using NLP and Generative AI to extract financial KPIs from unstructured documents.</li>
+      <li>Generative AI Center lead for Central Europe region, tracking project pipeline, teaching staff, leading technology adoption, and market activation.</li>
+      <li>Client engagement and team lead for an Automated Open-source Intelligence product (custom NER, regression, classification, entity salience, document parsing, and pipeline integration), eventually sold to a private intelligence-gathering company.</li>
+      <li>Oversaw and upskilled team members across Unix, Cloud computing, Python, NLP algorithms, Generative AI, and data validation methodologies.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Senior Consultant</h4>
+        <div class="cv-org">Deloitte Central Europe &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">August 2019 &ndash; September 2021</span>
+    </div>
+    <ul>
+      <li>Managed projects in Natural Language Processing and Data Analytics; implemented machine learning and data-driven pipelines for marketing, forensics, and business applications.</li>
+      <li>Software engineering and team lead on Automated Open-source Intelligence platform, orchestrating distributed UNIX data pipelines for cleaning, extraction, event recall, and custom ML models.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>USA English and Spanish Linguist</h4>
+        <div class="cv-org">Appen &middot; Remote</div>
+      </div>
+      <span class="cv-date">October 2018 &ndash; July 2019</span>
+    </div>
+    <ul>
+      <li>Created and annotated dialogues and responses for NLP applications; developed semantic domain documentation and quality evaluation criteria for generated data.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Volunteer Group Leader</h4>
+        <div class="cv-org">Eurovision Song Contest Press Center &middot; Kyiv, Ukraine</div>
+      </div>
+      <span class="cv-date">May 2017</span>
+    </div>
+    <ul>
+      <li>Developed orientation materials and training exercises and directed a linguistically and culturally diverse group of volunteers for an internationally televised event.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>ESL Instructor</h4>
+        <div class="cv-org">Jiangxi Agricultural University, English Department &middot; Nanchang, Jiangxi, China</div>
+      </div>
+      <span class="cv-date">Sep 2016 &ndash; Jan 2017</span>
+    </div>
+    <ul>
+      <li>Identified weaknesses in the existing curriculum and presented recommendations to the university for updating the program.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Student Collaborator</h4>
+        <div class="cv-org">Ukrainian&ndash;Scandinavian Center Summer School &middot; Chernivtsi, Ukraine</div>
+      </div>
+      <span class="cv-date">Jun 2016</span>
+    </div>
+    <ul>
+      <li>Identified language-learning difficulties for speakers of Ukrainian and Norwegian and planned a course in Phonetics and Articulation.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Interim Director of Nonprofit</h4>
+        <div class="cv-org">1000 Kids for Iowa &middot; Des Moines, IA, USA</div>
+      </div>
+      <span class="cv-date">Dec 2014 &ndash; Feb 2015</span>
+    </div>
+    <ul>
+      <li>Identified stakeholders' key needs and routes to permanent housing and education solutions alongside immigration lawyers and asylum seekers.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Travel Writer</h4>
+        <div class="cv-org">Travel Acorn</div>
+      </div>
+      <span class="cv-date">2013 &ndash; 2020</span>
+    </div>
+    <ul>
+      <li>Developed and maintained a travel blog with over 195,000 words detailing more than 13 months of full-time international solo travel, with a focus on critical ethnographies.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>President</h4>
+        <div class="cv-org">PRISM &mdash; Truman State University's Gay-Straight Alliance &middot; Kirksville, MO, USA</div>
+      </div>
+      <span class="cv-date">2011 &ndash; 2013</span>
+    </div>
+    <ul>
+      <li>Increased active student membership from 5 to over 100 and developed safe-space training for faculty; helped pass local non-discrimination protections.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h3>Academic Work</h3>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>The University of Iowa &mdash; ESL Instructor &amp; Teaching Assistant</h4>
+        <div class="cv-org">Iowa City, IA, USA</div>
+      </div>
+      <span class="cv-date">Aug 2015 &ndash; May 2018</span>
+    </div>
+    <ul>
+      <li>Developed new teaching materials and department-wide exams as ESL Instructor (Aug 2017 &ndash; May 2018) and served as Teaching Assistant (Aug 2015 &ndash; May 2016).</li>
+      <li><strong>Research &mdash; The Phonetic Characteristics of Queer Speech:</strong> Designed and ran an acoustic phonetics study using ELAN, FAVE-Align, Praat, and R to model articulatory vowel spaces across speaker groups.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Truman State University &mdash; Linguistics Research</h4>
+        <div class="cv-org">Kirksville, MO, USA</div>
+      </div>
+      <span class="cv-date">Jan &ndash; May 2013</span>
+    </div>
+    <ul>
+      <li><strong>Memes and Humor: A Linguistic Analysis:</strong> Used rating scales and regression analysis to identify psycholinguistic correlates of humor appreciation under the Incongruity Resolution model.</li>
+      <li><strong>A Pragmatic Analysis of &ldquo;Like&rdquo;: Power, Gender, and Sexual Orientation:</strong> Tagged pragmatic/semantic uses of &ldquo;like&rdquo; across transcripts; presented at the National Conference for Undergraduate Research (2013).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h3>Education</h3>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>MA &mdash; Linguistics</h4>
+        <div class="cv-org">University of Iowa &middot; Iowa City, IA, USA</div>
+      </div>
+      <span class="cv-date">2018</span>
+    </div>
+    <ul>
+      <li>Focus in Teaching English as a Second Language; ALLNet Scholarship for Critical and Less Commonly Taught Languages.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>Certificate to Teach English as a Foreign Language (TEFL)</h4>
+        <div class="cv-org">The Language House &middot; Prague, Czechia</div>
+      </div>
+      <span class="cv-date">2016</span>
+    </div>
+    <ul>
+      <li>130-hour intensive teacher training course accredited by IATQuO.</li>
+    </ul>
+  </div>
+
+  <div class="cv-entry">
+    <div class="cv-entry-header">
+      <div>
+        <h4>BS &mdash; Linguistics</h4>
+        <div class="cv-org">Truman State University &middot; Kirksville, MO, USA</div>
+      </div>
+      <span class="cv-date">2013</span>
+    </div>
+    <ul>
+      <li>Minor in Spanish for the Professions; Dean's List, Leadership in Diversity Award Nominee, Grant in Aid of Student Research, Missouri Bright Flight Scholarship, Truman Foundation Gay &amp; Lesbian Student Scholarship.</li>
+    </ul>
+  </div>
+</section>

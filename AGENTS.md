@@ -22,7 +22,7 @@
 
 ## Site & Brand Rules
 
-- **Branding**: Personal hub for **Harold Eychaner** using the [HTML5 UP Dimension](https://html5up.net/dimension) template (CC BY 3.0 — preserve footer attribution), featuring the **Travel Acorn** blog archive, **CV**, and **Projects**.
+- **Branding**: Personal hub for **Brandon Eychaner** using the [HTML5 UP Dimension](https://html5up.net/dimension) template (CC BY 3.0 — preserve footer attribution), featuring the **Travel Acorn** blog archive, **CV**, and **Projects**.
 - **Product naming**: Never surface the word `"polyglot"` anywhere in user-facing UI, copy, URLs, or metadata; the language-learning project's public name is **Ubi**.
 - **GitHub Pages limits**: Keep the built static site (`dist/`) well under the 1 GB GitHub Pages limit by deduplicating media and optimizing images (WebP / bounded dimensions).
 

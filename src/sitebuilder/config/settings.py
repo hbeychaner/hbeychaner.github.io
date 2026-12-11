@@ -10,12 +10,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class SiteIdentityConfig(BaseModel):
     """Public site branding and URL settings."""
 
-    title: str = "Harold Eychaner"
+    title: str = "Brandon Eychaner"
     blog_title: str = "Travel Acorn"
-    tagline: str = "Software engineering, travel writing, and personal projects."
+    tagline: str = (
+        "AI engineering, computational linguistics, travel writing, and personal projects."
+    )
     base_url: str = "https://hbeychaner.github.io"
     legacy_domain: str = "travelacorn.cz"
-    author_name: str = "Harold Eychaner"
+    author_name: str = "Brandon Eychaner"
+    github_url: str = "https://github.com/hbeychaner"
+    linkedin_url: str = "https://www.linkedin.com/in/haroldeychaner"
 
 
 class PathsConfig(BaseModel):

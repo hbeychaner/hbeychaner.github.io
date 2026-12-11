@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Interactive dark-themed Leaflet world map (`blog-map.js` + `LocationResolver` + `/blog/map-data.json`) pinning Travel Acorn posts by destination with click-to-filter integration.
+- Updated CV page (`content/pages/cv.md` + high-contrast Dimension styling + latest `/assets/cv.pdf`) from the November 2026 CV PDF.
+- `robots.txt` policy (`templates/robots.txt`) and `noai, noimageai` meta tags blocking AI/scraper bots and protecting `/assets/cv.pdf`.
+- LinkedIn link (`linkedin.com/in/haroldeychaner`) on the About page; updated public branding to **Brandon Eychaner** and removed RSS feed links.
 - Google Takeout Blogger Atom feed parser (`BloggerParser`) with title-normalized deduplication and multi-directory `MediaCatalog` resolution for local Blogger/Google Photos albums (`Takeout/Blogger/Albums`).
 - HTML5 UP Dimension templates (`templates/`), custom styles & client-side blog archive filter (`assets/custom/`), `SiteRenderer` & `ProjectLoader` (`src/sitebuilder/render/`), `sitebuilder build` CLI command, and renderer unit tests (`tests/test_render.py`).
 - Migrated 133 Travel Acorn blog posts and 5 pages to `content/`, deduplicated/optimized media to WebP under `assets/media/`, and added `content/projects.yaml` (Ubi, CongressTracker, Czech Grocery Tracking, CV).
