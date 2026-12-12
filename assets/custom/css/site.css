@@ -764,14 +764,18 @@ button.carousel-btn:disabled {
 
 .carousel-track {
     display: flex;
-    gap: 0.9rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     touch-action: manipulation;
-    padding: 0.25rem 0 0.75rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    background: rgba(10, 12, 15, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -786,125 +790,82 @@ button.carousel-btn:disabled {
 }
 
 .carousel-slide {
-    flex: 0 0 auto;
+    flex: 0 0 100%;
+    width: 100%;
     margin: 0;
+    padding: 0.75rem;
+    box-sizing: border-box;
     scroll-snap-align: center;
-    border-radius: 4px;
-    overflow: hidden;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-button.photo-trigger {
-    all: unset;
-    display: block;
-    padding: 0;
-    margin: 0;
-    height: auto;
-    line-height: 0;
-    box-shadow: none;
-    cursor: zoom-in;
-    overflow: hidden;
-}
-
-button.photo-trigger:hover {
-    background: transparent;
-}
-
-button.photo-trigger:focus-visible {
-    outline: 2px solid #9cd6f0;
-    outline-offset: -2px;
-}
-
-button.photo-trigger img {
-    height: 23rem;
+.carousel-slide img {
+    max-width: 100%;
+    height: clamp(20rem, 64vh, 40rem);
     width: auto;
-    max-width: 82vw;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
-    transition: transform 0.3s ease;
+    border-radius: 2px;
 }
 
 @media screen and (max-width: 736px) {
-    button.photo-trigger img {
-        height: 15.5rem;
-        max-width: 86vw;
+    .carousel-slide img {
+        height: clamp(14rem, 48vh, 24rem);
     }
 }
 
-button.photo-trigger:hover img {
-    transform: scale(1.025);
-}
-
-.photo-lightbox {
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 4px;
-    background: rgba(18, 21, 24, 0.96);
-    color: #ffffff;
-    max-width: min(94vw, 76rem);
-    max-height: 92vh;
-}
-
-.photo-lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.86);
-    backdrop-filter: blur(5px);
-}
-
-.lightbox-frame {
-    position: relative;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-}
-
-button.lightbox-close {
-    all: unset;
-    position: absolute;
-    top: 0.6rem;
-    right: 0.75rem;
-    cursor: pointer;
-    font-size: 1.75rem;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.85);
-    padding: 0.2rem 0.5rem;
-    box-shadow: none;
-}
-
-.lightbox-frame img {
-    max-width: 100%;
-    max-height: 76vh;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-    border-radius: 3px;
-}
-
-.lightbox-info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.lightbox-counter {
-    display: block;
-    font-size: 0.74rem;
-    letter-spacing: 0.14rem;
-    text-transform: uppercase;
-    color: #9cd6f0;
-    margin-bottom: 0.15rem;
-}
-
-.lightbox-text p {
-    margin: 0.25rem 0 0;
-    font-size: 0.86rem;
+.carousel-slide-caption {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
     color: rgba(255, 255, 255, 0.78);
+    text-align: center;
 }
 
-.lightbox-controls {
+.carousel-thumbs {
     display: flex;
     gap: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.65rem 0 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+button.carousel-thumb {
+    all: unset;
+    flex: 0 0 auto;
+    width: 4.5rem;
+    height: 3.1rem;
+    border-radius: 3px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    box-shadow: none;
+    transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+button.carousel-thumb:hover {
+    opacity: 0.88;
+}
+
+button.carousel-thumb[aria-current="true"] {
+    opacity: 1;
+    border-color: #9cd6f0;
+    transform: translateY(-1px);
+}
+
+button.carousel-thumb:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+button.carousel-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }

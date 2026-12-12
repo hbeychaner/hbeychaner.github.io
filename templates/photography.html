@@ -44,9 +44,8 @@
 					id="album-{{ album.slug }}"
 					class="photo-album"
 					aria-roledescription="carousel"
-					aria-label="{{ album.title }} photography series"
+					aria-label="{{ album.title }} photography carousel"
 					data-carousel
-					data-album-slug="{{ album.slug }}"
 				>
 					<div class="photo-album-header">
 						<div>
@@ -85,27 +84,36 @@
 								aria-label="{{ loop.index }} of {{ album.photos | length }}"
 								data-slide-index="{{ loop.index0 }}"
 							>
-								<button
-									type="button"
-									class="photo-trigger"
-									data-lightbox-src="{{ photo.image_url }}"
-									data-lightbox-album="{{ album.slug }}"
-									data-lightbox-album-title="{{ album.title }}"
-									data-lightbox-title="{{ photo.title }}"
-									data-lightbox-meta="{{ photo.location }}{% if photo.location and photo.year %} &middot; {% endif %}{{ photo.year }}"
-									data-lightbox-caption="{{ photo.caption }}"
-									aria-label="Inspect {{ photo.title }} full screen"
-								>
-									<img
-										src="{{ photo.image_url }}"
-										alt="{{ photo.title }}"
-										{% if loop.first and album.slug == albums[0].slug %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-										decoding="async"
-									/>
-								</button>
+								<img
+									src="{{ photo.image_url }}"
+									alt="{{ photo.title }}"
+									{% if loop.first and album.slug == albums[0].slug %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+									decoding="async"
+								/>
+								{% if photo.caption or photo.location %}
+								<figcaption class="carousel-slide-caption">
+									{% if photo.location %}<strong>{{ photo.location }}</strong>{% endif %}
+									{% if photo.location and photo.caption %} &mdash; {% endif %}
+									{{ photo.caption }}
+								</figcaption>
+								{% endif %}
 							</figure>
 							{% endfor %}
 						</div>
+					</div>
+
+					<div class="carousel-thumbs" role="tablist" aria-label="Choose a photo in {{ album.title }}" data-carousel-thumbs>
+						{% for photo in album.photos %}
+						<button
+							type="button"
+							class="carousel-thumb"
+							data-thumb-index="{{ loop.index0 }}"
+							aria-label="Go to photo {{ loop.index }} of {{ album.photos | length }}"
+							aria-current="{{ 'true' if loop.first else 'false' }}"
+						>
+							<img src="{{ photo.image_url }}" alt="" loading="lazy" decoding="async" />
+						</button>
+						{% endfor %}
 					</div>
 
 					<p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
@@ -123,26 +131,7 @@
 			</footer>
 		</div>
 
-		<dialog id="photo-lightbox" class="photo-lightbox" aria-label="Full-size photograph">
-			<div class="lightbox-frame">
-				<button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-				<img id="lightbox-img" src="" alt="" />
-				<div class="lightbox-info">
-					<div class="lightbox-text">
-						<span id="lightbox-counter" class="lightbox-counter"></span>
-						<strong id="lightbox-title"></strong>
-						<span id="lightbox-meta"></span>
-						<p id="lightbox-caption"></p>
-					</div>
-					<div class="lightbox-controls">
-						<button type="button" class="button small" id="lightbox-prev" aria-label="Previous photo">&larr;</button>
-						<button type="button" class="button small" id="lightbox-next" aria-label="Next photo">&rarr;</button>
-					</div>
-				</div>
-			</div>
-		</dialog>
-
 		<div id="bg"></div>
-		<script src="/assets/js/photo-lightbox.js" defer></script>
+		<script src="/assets/js/photo-carousel.js" defer></script>
 	</body>
 </html>
