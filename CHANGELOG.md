@@ -4,8 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Removed
+- Deleted leftover link-only deal stub post `content/posts/2015-01-12-cheap-rt-kc-to-vegas.md` (leaving 130 full travel posts).
+
 ### Fixed
 - Fixed typo (`istart` -> `isstart`) in `cv/awesome-cv.cls` `\makecvheader` boolean checks that caused Tectonic builds to fail when `\mobile` is omitted.
+
+### Removed
+- Deleted leftover link-only deal stub post `content/posts/2015-01-12-cheap-rt-kc-to-vegas.md` (leaving 130 full travel posts).
 
 ### Fixed
 - Fixed `/photography/` auto-scrolling to the bottom on page load by scrolling thumbnail strips horizontally inside their container only on user interaction.
