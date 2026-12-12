@@ -13,7 +13,7 @@
 		<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
 	</head>
 	<body>
-		<div class="page-shell">
+		<div class="page-shell page-shell-wide">
 			<header class="top-nav">
 				<a href="/" class="top-nav-brand">{{ site.title }}</a>
 				<ul class="top-nav-links">
@@ -30,7 +30,7 @@
 			<main class="glass-panel">
 				<h1 class="major">{{ site.blog_title }} Archive</h1>
 				<p class="hub-intro-note">
-					{{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries. Click any cluster on the map to zoom in, or filter by country, year, or keyword below.
+					{{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries. Click any cluster on the map to zoom in, filter below, or expand any region or year to browse posts horizontally.
 				</p>
 
 				<section class="map-section" aria-label="Interactive travel map">
@@ -66,54 +66,12 @@
 						</div>
 						<div class="archive-toolbar-right">
 							<span id="filter-status" class="filter-status" aria-live="polite">
-								Select a region, country, or filter to browse {{ total_posts }} posts
+								{{ total_posts }} posts across {{ total_countries }} countries
 							</span>
 						</div>
 					</div>
 
-					<!-- Compact Continent > Country Chips -->
-					<div id="archive-by-region" class="region-browser" data-archive-view="region">
-						{% for continent in continent_groups %}
-						<details class="archive-group archive-group-continent" data-continent-group>
-							<summary class="archive-summary">
-								<span class="archive-summary-title">{{ continent.name }}</span>
-								<span class="archive-count" data-group-count>{{ continent.post_count }}</span>
-							</summary>
-							<div class="archive-group-body">
-								<div class="country-chip-grid">
-									{% for country in continent.countries %}
-									<button
-										type="button"
-										class="country-chip"
-										data-country-chip="{{ country.name }}"
-									>
-										<span>{{ country.name }}</span>
-										<span class="country-chip-count">{{ country.posts | length }}</span>
-									</button>
-									{% endfor %}
-								</div>
-							</div>
-						</details>
-						{% endfor %}
-					</div>
-
-					<!-- Compact Year Chips -->
-					<div id="archive-by-year" class="year-browser" data-archive-view="year" hidden>
-						<div class="country-chip-grid">
-							{% for yg in year_groups %}
-							<button
-								type="button"
-								class="country-chip"
-								data-year-chip="{{ yg.year }}"
-							>
-								<span>{{ yg.year }}</span>
-								<span class="country-chip-count">{{ yg.posts | length }}</span>
-							</button>
-							{% endfor %}
-						</div>
-					</div>
-
-					<!-- Single Flat Results Grid (shown when any filter, country, year, or map pin is active) -->
+					<!-- Filtered Results Carousel/Grid (shown when Search, Country/Year dropdown, or Map Pin is active) -->
 					<div id="filtered-post-grid" class="card-grid" hidden>
 						{% for post in posts %}
 						<article
@@ -141,6 +99,95 @@
 								<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
 							</div>
 						</article>
+						{% endfor %}
+					</div>
+
+					<!-- View 1: Continent Expanders with Country Filter Chips + Horizontal Post Carousel -->
+					<div id="archive-by-region" class="region-browser" data-archive-view="region">
+						{% for continent in continent_groups %}
+						<details class="archive-group archive-group-continent" data-continent-group {% if loop.first %}open{% endif %}>
+							<summary class="archive-summary">
+								<span class="archive-summary-title">{{ continent.name }}</span>
+								<span class="archive-count" data-group-count>{{ continent.post_count }}</span>
+							</summary>
+							<div class="archive-group-body">
+								<div class="country-chip-grid" data-continent-chips>
+									<button type="button" class="country-chip is-active" data-country-chip="">
+										<span>All {{ continent.name }}</span>
+										<span class="country-chip-count">{{ continent.post_count }}</span>
+									</button>
+									{% for country in continent.countries %}
+									<button type="button" class="country-chip" data-country-chip="{{ country.name }}">
+										<span>{{ country.name }}</span>
+										<span class="country-chip-count">{{ country.posts | length }}</span>
+									</button>
+									{% endfor %}
+								</div>
+
+								<div class="post-carousel-viewport" data-post-carousel>
+									<button type="button" class="carousel-btn post-carousel-btn post-carousel-prev" data-pc-prev aria-label="Scroll {{ continent.name }} posts left">&lsaquo;</button>
+									<div class="post-carousel-track" data-pc-track>
+										{% for country in continent.countries %}
+										{% for post in country.posts %}
+										<article class="post-card post-carousel-card" data-carousel-country="{{ country.name }}">
+											{% if post.featured_image %}
+											<a href="{{ post.url }}" style="border-bottom:none;">
+												<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" />
+											</a>
+											{% endif %}
+											<div class="post-card-body">
+												<div class="post-meta">
+													{{ post.date_display }}{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
+												</div>
+												<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
+												<p class="post-excerpt">{{ post.excerpt }}</p>
+												<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
+											</div>
+										</article>
+										{% endfor %}
+										{% endfor %}
+									</div>
+									<button type="button" class="carousel-btn post-carousel-btn post-carousel-next" data-pc-next aria-label="Scroll {{ continent.name }} posts right">&rsaquo;</button>
+								</div>
+							</div>
+						</details>
+						{% endfor %}
+					</div>
+
+					<!-- View 2: Year Expanders with Horizontal Post Carousel -->
+					<div id="archive-by-year" class="year-browser" data-archive-view="year" hidden>
+						{% for yg in year_groups %}
+						<details class="archive-group archive-group-year" data-year-chip="{{ yg.year }}" {% if loop.first %}open{% endif %}>
+							<summary class="archive-summary">
+								<span class="archive-summary-title">{{ yg.year }}</span>
+								<span class="archive-count">{{ yg.posts | length }}</span>
+							</summary>
+							<div class="archive-group-body">
+								<div class="post-carousel-viewport" data-post-carousel>
+									<button type="button" class="carousel-btn post-carousel-btn post-carousel-prev" data-pc-prev aria-label="Scroll {{ yg.year }} posts left">&lsaquo;</button>
+									<div class="post-carousel-track" data-pc-track>
+										{% for post in yg.posts %}
+										<article class="post-card post-carousel-card">
+											{% if post.featured_image %}
+											<a href="{{ post.url }}" style="border-bottom:none;">
+												<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" />
+											</a>
+											{% endif %}
+											<div class="post-card-body">
+												<div class="post-meta">
+													{{ post.date_display }}{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
+												</div>
+												<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
+												<p class="post-excerpt">{{ post.excerpt }}</p>
+												<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
+											</div>
+										</article>
+										{% endfor %}
+									</div>
+									<button type="button" class="carousel-btn post-carousel-btn post-carousel-next" data-pc-next aria-label="Scroll {{ yg.year }} posts right">&rsaquo;</button>
+								</div>
+							</div>
+						</details>
 						{% endfor %}
 					</div>
 				</section>

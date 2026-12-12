@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
 - Cleared `dist/` children in-place during `SiteRenderer.build()` so a running local preview server keeps the same directory inode instead of returning 403 after rebuilds, and raised CSS specificity on `button.photo-trigger` / `button.carousel-btn` / `button.lightbox-close` over Dimension's `main.css` button styles.
 
 ### Changed
+- Upgraded `/blog/` Continent and Year expanders to display horizontal scroll-snap post-card carousels (with inline Country filter chips inside each Continent and `‹`/`›` controls).
 - Reordered `/photography/` albums to **Nature › People › Cities › Animals › Space** in `content/photography.yaml`.
 - Converted `/photography/` to inline full-stage carousels per album (one large centered frame with looping `‹`/`›` arrows, keyboard `←`/`→` navigation, and a clickable thumbnail strip below), removing the modal overlay.
 - Upgraded `/photography/` to a wide portfolio layout with one horizontal scroll-snap filmstrip slider per album, accessible Previous/Next controls, jump-to-album pills, and an album-scoped full-screen `<dialog>` lightbox.

@@ -371,6 +371,57 @@ button.country-chip:focus-visible {
     color: #9cd6f0;
 }
 
+/* Horizontal Post Carousels inside Blog Expanders */
+.post-carousel-viewport {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.post-carousel-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    padding: 0.25rem 0.25rem 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.post-carousel-card {
+    flex: 0 0 18.5rem;
+    scroll-snap-align: start;
+}
+
+.post-carousel-card[hidden] {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+    .post-carousel-card {
+        flex: 0 0 82vw;
+    }
+}
+
+button.post-carousel-btn {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 1.5rem;
+}
+
+button.post-carousel-prev {
+    left: 0.4rem;
+}
+
+button.post-carousel-next {
+    right: 0.4rem;
+}
+
 /* Post Reader Typography & Media */
 .post-hero {
     width: 100%;

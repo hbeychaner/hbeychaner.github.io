@@ -1,4 +1,4 @@
-/* Compact region/year chip browser + search/country/year/map-location filtering */
+/* Blog archive horizontal post carousels + search/country/year/map-location filtering */
 (function () {
     "use strict";
 
@@ -14,8 +14,6 @@
     const modeButtons = Array.from(document.querySelectorAll("[data-group-mode]"));
     const regionView = document.getElementById("archive-by-region");
     const yearView = document.getElementById("archive-by-year");
-    const countryChips = Array.from(document.querySelectorAll("[data-country-chip]"));
-    const yearChips = Array.from(document.querySelectorAll("[data-year-chip]"));
     const cards = Array.from(document.querySelectorAll("[data-post-card]"));
 
     if (!searchInput || !countrySelect || !yearSelect || !statusEl || !resultsGrid) {
@@ -26,11 +24,61 @@
     let activeTag = "";
     let activeMode = "region";
 
+    // Wire horizontal post carousels inside each Continent and Year expander
+    for (const viewport of document.querySelectorAll("[data-post-carousel]")) {
+        const track = viewport.querySelector("[data-pc-track]");
+        const prevBtn = viewport.querySelector("[data-pc-prev]");
+        const nextBtn = viewport.querySelector("[data-pc-next]");
+        if (!track) {
+            continue;
+        }
+        const scrollStep = () => Math.max(280, Math.round(track.clientWidth * 0.8));
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+                track.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+                track.scrollBy({ left: scrollStep(), behavior: "smooth" });
+            });
+        }
+    }
+
+    // Wire inline country filter pills inside each Continent expander
+    for (const continentEl of document.querySelectorAll("[data-continent-group]")) {
+        const chips = Array.from(continentEl.querySelectorAll("[data-country-chip]"));
+        const slideCards = Array.from(continentEl.querySelectorAll("[data-carousel-country]"));
+        const track = continentEl.querySelector("[data-pc-track]");
+        chips.forEach((chip) => {
+            chip.addEventListener("click", () => {
+                const picked = chip.dataset.countryChip || "";
+                chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+                for (const card of slideCards) {
+                    card.hidden = Boolean(picked) && card.dataset.carouselCountry !== picked;
+                }
+                if (track) {
+                    track.scrollTo({ left: 0, behavior: "smooth" });
+                }
+            });
+        });
+    }
+
     function scrollToResults() {
         if (!resultsAnchor) {
             return;
         }
         resultsAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateBrowserVisibility(hasFilter) {
+        if (regionView) {
+            regionView.hidden = hasFilter || activeMode !== "region";
+        }
+        if (yearView) {
+            yearView.hidden = hasFilter || activeMode !== "year";
+        }
+        resultsGrid.hidden = !hasFilter;
     }
 
     function applyFilters() {
@@ -39,19 +87,13 @@
         const year = yearSelect.value;
         const hasFilter = Boolean(query || country || year || activeLocation || activeTag);
 
-        countryChips.forEach((chip) => {
-            chip.classList.toggle("is-active", chip.dataset.countryChip === country && !activeLocation);
-        });
-        yearChips.forEach((chip) => {
-            chip.classList.toggle("is-active", chip.dataset.yearChip === year && !activeLocation);
-        });
+        updateBrowserVisibility(hasFilter);
 
         if (!hasFilter) {
-            resultsGrid.hidden = true;
             if (bannerEl) {
                 bannerEl.hidden = true;
             }
-            statusEl.textContent = `Select a region, country, or filter to browse ${cards.length} posts`;
+            statusEl.textContent = `${cards.length} posts available — browse by region or year below`;
             return;
         }
 
@@ -84,8 +126,6 @@
             }
         }
 
-        resultsGrid.hidden = false;
-
         const parts = [];
         if (activeLocation) parts.push(activeLocation);
         if (country) parts.push(country);
@@ -111,13 +151,12 @@
 
     function setGroupMode(mode) {
         activeMode = mode === "year" ? "year" : "region";
-        if (regionView) regionView.hidden = activeMode !== "region";
-        if (yearView) yearView.hidden = activeMode !== "year";
         for (const btn of modeButtons) {
             const isActive = btn.dataset.groupMode === activeMode;
             btn.classList.toggle("primary", isActive);
             btn.setAttribute("aria-pressed", String(isActive));
         }
+        applyFilters();
     }
 
     function setLocationFilter(locationLabel) {
@@ -138,32 +177,6 @@
 
     for (const btn of modeButtons) {
         btn.addEventListener("click", () => setGroupMode(btn.dataset.groupMode || "region"));
-    }
-
-    for (const chip of countryChips) {
-        chip.addEventListener("click", () => {
-            const picked = chip.dataset.countryChip || "";
-            activeLocation = "";
-            activeTag = "";
-            countrySelect.value = countrySelect.value === picked ? "" : picked;
-            applyFilters();
-            if (countrySelect.value) {
-                scrollToResults();
-            }
-        });
-    }
-
-    for (const chip of yearChips) {
-        chip.addEventListener("click", () => {
-            const picked = chip.dataset.yearChip || "";
-            activeLocation = "";
-            activeTag = "";
-            yearSelect.value = yearSelect.value === picked ? "" : picked;
-            applyFilters();
-            if (yearSelect.value) {
-                scrollToResults();
-            }
-        });
     }
 
     searchInput.addEventListener("input", () => {
@@ -189,5 +202,4 @@
     if (params.has("q")) searchInput.value = params.get("q") || "";
     if (params.has("location")) activeLocation = params.get("location") || "";
     setGroupMode(params.get("group") === "year" ? "year" : "region");
-    applyFilters();
 })();
