@@ -1,5 +1,9 @@
 /* Custom Dimension extensions for Personal Hub, Projects, Blog Archive, and Post Reader */
 
+[hidden] {
+    display: none !important;
+}
+
 .hub-intro-note {
     margin-bottom: 1.5rem;
     color: rgba(255, 255, 255, 0.82);
