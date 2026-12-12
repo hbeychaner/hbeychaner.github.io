@@ -1,13 +1,52 @@
 bio: >-
-  Original music and recordings released under @travelacorn on YouTube Music.
+  Acoustic covers, classical pieces, and multilingual music videos recorded and
+  shared under @travelacorn on YouTube & YouTube Music.
 channel_url: https://music.youtube.com/@travelacorn
 tracks:
-  - title: Latest Release on YouTube Music
-    year: "2026"
-    description: >-
-      Listen to my latest track on YouTube Music (@travelacorn). Add more tracks or
-      YouTube embed IDs anytime in content/music.yaml.
-    youtube_music_url: https://music.youtube.com/@travelacorn
+  - title: Bach Cello Suite No. 1 — Allemande
+    description: Solo classical performance of J.S. Bach's Cello Suite No. 1 (Allemande).
+    youtube_music_url: https://music.youtube.com/watch?v=QP2pNXRILN0
+    youtube_embed_id: QP2pNXRILN0
     tags:
-      - YouTube Music
-      - Original
+      - Classical
+      - Bach
+
+  - title: Momentary Glow — Josh Pyke (cover by Circle Twerk)
+    description: Cover of Josh Pyke's "Momentary Glow" performed with Circle Twerk.
+    youtube_music_url: https://music.youtube.com/watch?v=B7CCzWW4o74
+    youtube_embed_id: B7CCzWW4o74
+    tags:
+      - Cover
+      - Ensemble
+
+  - title: Wake Me Up When September Ends
+    description: Acoustic cover of "Wake Me Up When September Ends."
+    youtube_music_url: https://music.youtube.com/watch?v=zdImjvkJnkE
+    youtube_embed_id: zdImjvkJnkE
+    tags:
+      - Cover
+      - Acoustic
+
+  - title: Autoheart — Agoraphobia (cover)
+    description: Cover of "Agoraphobia" by Autoheart.
+    youtube_music_url: https://music.youtube.com/watch?v=FpGzb9xGuy4
+    youtube_embed_id: FpGzb9xGuy4
+    tags:
+      - Cover
+      - Indie
+
+  - title: Give a Little Love (Noah and the Whale Cover)
+    description: Cover of "Give a Little Love" by Noah and the Whale.
+    youtube_music_url: https://music.youtube.com/watch?v=KTdbneTYWss
+    youtube_embed_id: KTdbneTYWss
+    tags:
+      - Cover
+      - Folk
+
+  - title: Let It Go — Travel / Multilanguage
+    description: Multilingual travel rendition of "Let It Go."
+    youtube_music_url: https://music.youtube.com/watch?v=CnmgJ0NeIIk
+    youtube_embed_id: CnmgJ0NeIIk
+    tags:
+      - Multilingual
+      - Travel

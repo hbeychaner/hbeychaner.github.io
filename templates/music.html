@@ -4,13 +4,13 @@
 		<title>Music — {{ site.title }}</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Original music and recordings by {{ site.author_name }} on YouTube Music." />
+		<meta name="description" content="Music and recordings by {{ site.author_name }} on YouTube Music." />
 		<meta name="robots" content="noai, noimageai" />
 		<link rel="stylesheet" href="/assets/css/main.css" />
 		<link rel="stylesheet" href="/assets/css/site.css" />
 	</head>
 	<body>
-		<div class="page-shell">
+		<div class="page-shell page-shell-wide">
 			<header class="top-nav">
 				<a href="/" class="top-nav-brand">{{ site.title }}</a>
 				<ul class="top-nav-links">
@@ -39,18 +39,11 @@
 				</ul>
 
 				{% if music.tracks %}
-				<div class="card-grid">
+				<div class="music-grid">
 					{% for track in music.tracks %}
-					<article class="project-card">
-						<h3>{{ track.title }}</h3>
-						{% if track.year %}
-						<div class="project-tagline">{{ track.year }}</div>
-						{% endif %}
-						{% if track.description %}
-						<p class="project-desc">{{ track.description }}</p>
-						{% endif %}
+					<article class="music-card">
 						{% if track.youtube_embed_id %}
-						<div class="video-embed">
+						<div class="video-embed music-embed">
 							<iframe
 								src="https://www.youtube-nocookie.com/embed/{{ track.youtube_embed_id }}"
 								title="{{ track.title }}"
@@ -60,20 +53,29 @@
 							></iframe>
 						</div>
 						{% endif %}
-						{% if track.tags %}
-						<div class="chip-row">
-							{% for tag in track.tags %}
-							<span class="chip">{{ tag }}</span>
-							{% endfor %}
+						<div class="music-card-body">
+							<h3>{{ track.title }}</h3>
+							{% if track.year %}
+							<div class="project-tagline">{{ track.year }}</div>
+							{% endif %}
+							{% if track.description %}
+							<p class="project-desc">{{ track.description }}</p>
+							{% endif %}
+							{% if track.tags %}
+							<div class="chip-row">
+								{% for tag in track.tags %}
+								<span class="chip">{{ tag }}</span>
+								{% endfor %}
+							</div>
+							{% endif %}
+							<ul class="actions">
+								<li>
+									<a href="{{ track.youtube_music_url }}" class="button small icon brands fa-youtube" target="_blank" rel="noopener noreferrer">
+										YouTube Music
+									</a>
+								</li>
+							</ul>
 						</div>
-						{% endif %}
-						<ul class="actions">
-							<li>
-								<a href="{{ track.youtube_music_url }}" class="button small" target="_blank" rel="noopener noreferrer">
-									Open in YouTube Music
-								</a>
-							</li>
-						</ul>
 					</article>
 					{% endfor %}
 				</div>

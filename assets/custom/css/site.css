@@ -869,3 +869,47 @@ button.carousel-thumb img {
     object-fit: cover;
     display: block;
 }
+
+/* Music Showcase Grid */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.music-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.music-card:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.075);
+}
+
+.music-embed {
+    margin: 0;
+}
+
+.music-embed iframe {
+    border-radius: 0;
+}
+
+.music-card-body {
+    padding: 1.15rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.music-card-body h3 {
+    font-size: 0.96rem;
+    letter-spacing: 0.12rem;
+    margin-bottom: 0.45rem;
+}

@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - Switched Leaflet world map tiles from CartoDB to API-key-free OpenStreetMap tiles with CSS dark-mode styling.
 
 ### Added
+- Populated `/music/` (`content/music.yaml`, `templates/music.html`) with 6 embedded recordings from `@travelacorn` (`Bach Cello Suite No. 1 — Allemande`, `Momentary Glow`, `Wake Me Up When September Ends`, `Autoheart — Agoraphobia`, `Give a Little Love`, `Let It Go — Travel / Multilanguage`) with direct YouTube Music links.
 - Synced 5 photography portfolio albums (**Animals**, **Cities**, **Nature**, **People**, **Space** — 80 portfolio-grade WebP photos) to Cloudflare R2 and populated `content/photography.yaml`.
 - Dedicated `/music/` page (`content/music.yaml`, `templates/music.html`) linked to YouTube Music (`@travelacorn`) and `/photography/` portfolio (`content/photography.yaml`, `templates/photography.html`, native `<dialog>` lightbox in `photo-lightbox.js`, and `make sync-photos` automated WebP + R2 ingestion pipeline).
 - Pure Markdown rendering in `SiteRenderer` for new blog posts and `.pages.yml` for browser-based editing via Pages CMS.
