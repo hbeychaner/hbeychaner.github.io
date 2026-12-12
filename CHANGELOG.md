@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Fixed typo (`istart` -> `isstart`) in `cv/awesome-cv.cls` `\makecvheader` boolean checks that caused Tectonic builds to fail when `\mobile` is omitted.
 
 ### Fixed
+- Added `Leaflet.markercluster` to the `/blog/` world map so overlapping city pins (e.g., NYC over Philadelphia, Reykjavik over Akureyri) aggregate into accurate total post-count badges at world zoom and expand cleanly on click.
 - Cleared `dist/` children in-place during `SiteRenderer.build()` so a running local preview server keeps the same directory inode instead of returning 403 after rebuilds, and raised CSS specificity on `button.photo-trigger` / `button.carousel-btn` / `button.lightbox-close` over Dimension's `main.css` button styles.
 
 ### Changed

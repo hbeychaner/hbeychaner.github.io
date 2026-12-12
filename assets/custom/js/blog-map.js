@@ -1,4 +1,4 @@
-/* Interactive dark-themed Leaflet world map for Travel Acorn blog dispatches */
+/* Interactive dark-themed Leaflet world map with post-count clustering */
 (function () {
     "use strict";
 
@@ -45,6 +45,40 @@
         return `<div class="map-popup">${header}<ul class="map-popup-list">${items}</ul>${moreNote}${filterBtn}</div>`;
     }
 
+    function makePinIcon(count) {
+        const size = Math.min(38, 22 + Math.round(Math.sqrt(count) * 4));
+        return L.divIcon({
+            html: `<span class="travel-pin-badge">${count}</span>`,
+            className: "travel-pin-icon",
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size / 2],
+        });
+    }
+
+    const clusterLayer =
+        typeof L.markerClusterGroup === "function"
+            ? L.markerClusterGroup({
+                  maxClusterRadius: 42,
+                  showCoverageOnHover: false,
+                  iconCreateFunction: function (cluster) {
+                      const totalPosts = cluster
+                          .getAllChildMarkers()
+                          .reduce((sum, m) => sum + (m.options.postCount || 1), 0);
+                      const size = Math.min(46, 28 + Math.round(Math.sqrt(totalPosts) * 3.5));
+                      return L.divIcon({
+                          html: `<span class="travel-pin-badge travel-pin-cluster">${totalPosts}</span>`,
+                          className: "travel-pin-icon",
+                          iconSize: [size, size],
+                          iconAnchor: [size / 2, size / 2],
+                      });
+                  },
+              })
+            : null;
+
+    if (clusterLayer) {
+        map.addLayer(clusterLayer);
+    }
+
     fetch("/blog/map-data.json")
         .then((res) => (res.ok ? res.json() : []))
         .then((pins) => {
@@ -53,18 +87,15 @@
             }
             const bounds = [];
             for (const pin of pins) {
-                const radius = Math.min(16, 6 + Math.sqrt(pin.posts.length) * 2.4);
-                const marker = L.circleMarker([pin.lat, pin.lng], {
-                    radius,
-                    color: "#ffffff",
-                    weight: 1.5,
-                    fillColor: "#6ec1e4",
-                    fillOpacity: 0.78,
-                }).addTo(map);
+                const count = pin.posts.length;
+                const marker = L.marker([pin.lat, pin.lng], {
+                    icon: makePinIcon(count),
+                    postCount: count,
+                });
 
-                marker.bindTooltip(`${pin.label} (${pin.posts.length})`, {
+                marker.bindTooltip(`${pin.label} (${count})`, {
                     direction: "top",
-                    offset: [0, -6],
+                    offset: [0, -10],
                 });
                 marker.bindPopup(buildPopupHtml(pin), { maxWidth: 300 });
                 marker.on("popupopen", function (ev) {
@@ -83,6 +114,12 @@
                         });
                     }
                 });
+
+                if (clusterLayer) {
+                    clusterLayer.addLayer(marker);
+                } else {
+                    marker.addTo(map);
+                }
                 bounds.push([pin.lat, pin.lng]);
             }
             if (bounds.length > 0) {
