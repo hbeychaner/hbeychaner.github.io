@@ -40,7 +40,7 @@
 				</div>
 				{% endif %}
 
-				{% if post.featured_image %}
+				{% if post.show_hero_image and post.featured_image %}
 				<img class="post-hero" src="{{ post.featured_image }}" alt="{{ post.title }}" fetchpriority="high" />
 				{% endif %}
 

@@ -14,6 +14,8 @@ All notable changes to this project will be documented in this file.
 - Deleted leftover link-only deal stub post `content/posts/2015-01-12-cheap-rt-kc-to-vegas.md` (leaving 130 full travel posts).
 
 ### Fixed
+- Fixed long post titles overflowing `.glass-panel` by overriding Dimension's `width: max-content` on `.major` headings with `max-width: 100%` and proper wrapping across all 130 posts.
+- Deduplicated hero images on post pages (`show_hero_image` suppressed whenever `featured_image` already appears in `body_html`, fixing 125/130 posts) and switched `.post-hero` from `object-fit: cover` to `object-fit: contain` so non-duplicated cover images are never cropped.
 - Added `[hidden] { display: none !important; }` in `assets/custom/css/site.css` so explicit `display: flex` / `display: grid` rules on `.post-card`, `.card-grid`, `.region-browser`, and `.year-browser` no longer override JavaScript filter visibility.
 - Fixed `/photography/` auto-scrolling to the bottom on page load by scrolling thumbnail strips horizontally inside their container only on user interaction.
 - Simplified `/blog/` filtering with compact Continent › Country and Year pill chips, a Country dropdown, a clean flat results grid, and smooth scroll-to-results when clicking any map pin or chip.

@@ -37,6 +37,7 @@ class PostView(BaseModel):
     date_display: str
     excerpt: str
     featured_image: str | None
+    show_hero_image: bool = False
     location_label: str | None = None
     location_country: str | None = None
     location: GeoLocation | None = None
@@ -328,6 +329,7 @@ class SiteRenderer:
         geo = fm.location or self._location_resolver.resolve(fm.tags, fm.title, fm.slug)
         featured = self._rewrite_media_url(fm.featured_image)
         body_html = self._rewrite_media_html(rendered_body)
+        show_hero = bool(featured and featured not in body_html)
         return PostView(
             title=fm.title,
             slug=fm.slug,
@@ -337,6 +339,7 @@ class SiteRenderer:
             date_display=fm.published_at.strftime("%b %d, %Y"),
             excerpt=fm.excerpt,
             featured_image=featured,
+            show_hero_image=show_hero,
             location_label=geo.label if geo else None,
             location_country=geo.country if geo else None,
             location=geo,

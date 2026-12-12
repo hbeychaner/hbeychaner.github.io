@@ -47,8 +47,11 @@ def test_site_renderer_builds_hub_archive_and_posts(tmp_path: Path) -> None:
                 categories=["travel"],
                 tags=["japan", "osaka"],
                 excerpt="Late-night ramen in Osaka.",
+                featured_image="/assets/media/2017/osaka-ramen/bowl.webp",
             ),
-            body_html="Best **ramen** in Osaka.",
+            body_html=(
+                "Best **ramen** in Osaka.\n\n![Ramen](/assets/media/2017/osaka-ramen/bowl.webp)"
+            ),
         )
     )
 
@@ -93,6 +96,7 @@ def test_site_renderer_builds_hub_archive_and_posts(tmp_path: Path) -> None:
     )
     assert "<strong>ramen</strong>" in post_html
     assert "Osaka, Japan" in post_html
+    assert 'class="post-hero"' not in post_html
     assert (tmp_path / "dist" / "blog" / "search-index.json").exists()
     assert (tmp_path / "dist" / "blog" / "map-data.json").exists()
     assert not (tmp_path / "dist" / "feed.xml").exists()
