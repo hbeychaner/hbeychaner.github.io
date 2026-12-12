@@ -106,11 +106,8 @@
                     const btn = popupEl.querySelector("[data-filter-loc]");
                     if (btn && window.TravelAcornFilter) {
                         btn.addEventListener("click", function () {
+                            map.closePopup();
                             window.TravelAcornFilter.setLocation(pin.label);
-                            const status = document.getElementById("filter-status");
-                            if (status) {
-                                status.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                            }
                         });
                     }
                 });

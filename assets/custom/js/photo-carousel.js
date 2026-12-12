@@ -31,19 +31,23 @@
             return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / slideWidth)));
         }
 
-        function setActiveUi(idx, announce) {
+        function setActiveUi(idx, announce, scrollThumb) {
             currentIdx = idx;
             if (counterEl) {
                 counterEl.textContent = `${idx + 1} / ${slides.length}`;
             }
+            const thumbsContainer = carousel.querySelector("[data-carousel-thumbs]");
             for (let i = 0; i < thumbs.length; i += 1) {
                 const isActive = i === idx;
                 thumbs[i].setAttribute("aria-current", isActive ? "true" : "false");
-                if (isActive) {
-                    thumbs[i].scrollIntoView({
+                if (isActive && scrollThumb && thumbsContainer) {
+                    const targetLeft =
+                        thumbs[i].offsetLeft -
+                        thumbsContainer.clientWidth / 2 +
+                        thumbs[i].clientWidth / 2;
+                    thumbsContainer.scrollTo({
+                        left: Math.max(0, targetLeft),
                         behavior: prefersReducedMotion() ? "auto" : "smooth",
-                        block: "nearest",
-                        inline: "center",
                     });
                 }
             }
@@ -60,7 +64,7 @@
                 left: wrapped * slideWidth,
                 behavior: prefersReducedMotion() ? "auto" : "smooth",
             });
-            setActiveUi(wrapped, false);
+            setActiveUi(wrapped, false, true);
         }
 
         if (prevBtn) {
@@ -94,23 +98,26 @@
                         rafPending = false;
                         const idx = findNearestIndex();
                         if (idx !== currentIdx) {
-                            setActiveUi(idx, false);
+                            setActiveUi(idx, false, true);
                         }
                     });
                 }
                 if (!hasScrollEnd) {
                     window.clearTimeout(settleTimer);
-                    settleTimer = window.setTimeout(() => setActiveUi(findNearestIndex(), true), 150);
+                    settleTimer = window.setTimeout(
+                        () => setActiveUi(findNearestIndex(), true, true),
+                        150
+                    );
                 }
             },
             { passive: true }
         );
 
         if (hasScrollEnd) {
-            track.addEventListener("scrollend", () => setActiveUi(findNearestIndex(), true));
+            track.addEventListener("scrollend", () => setActiveUi(findNearestIndex(), true, true));
         }
 
-        setActiveUi(0, false);
+        setActiveUi(0, false, false);
     }
 
     for (const carousel of document.querySelectorAll("[data-carousel]")) {

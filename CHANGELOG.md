@@ -8,6 +8,8 @@ All notable changes to this project will be documented in this file.
 - Fixed typo (`istart` -> `isstart`) in `cv/awesome-cv.cls` `\makecvheader` boolean checks that caused Tectonic builds to fail when `\mobile` is omitted.
 
 ### Fixed
+- Fixed `/photography/` auto-scrolling to the bottom on page load by scrolling thumbnail strips horizontally inside their container only on user interaction.
+- Simplified `/blog/` filtering with compact Continent › Country and Year pill chips, a Country dropdown, a clean flat results grid, and smooth scroll-to-results when clicking any map pin or chip.
 - Added `Leaflet.markercluster` to the `/blog/` world map so overlapping city pins (e.g., NYC over Philadelphia, Reykjavik over Akureyri) aggregate into accurate total post-count badges at world zoom and expand cleanly on click.
 - Cleared `dist/` children in-place during `SiteRenderer.build()` so a running local preview server keeps the same directory inode instead of returning 403 after rebuilds, and raised CSS specificity on `button.photo-trigger` / `button.carousel-btn` / `button.lightbox-close` over Dimension's `main.css` button styles.
 

@@ -245,6 +245,7 @@ class SiteRenderer:
             mapped_posts=mapped_count,
             total_locations=len(map_pins),
             total_countries=len(countries),
+            countries=countries,
             year_span=year_span,
             years=years,
             top_tags=top_tags,

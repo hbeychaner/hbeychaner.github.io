@@ -30,141 +30,120 @@
 			<main class="glass-panel">
 				<h1 class="major">{{ site.blog_title }} Archive</h1>
 				<p class="hub-intro-note">
-					{{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries ({{ mapped_posts }} posts pinned across {{ total_locations }} destinations). Click any pin on the map or expand a region or year below.
+					{{ total_posts }} dispatches spanning {{ year_span }} across {{ total_countries }} countries. Click any cluster on the map to zoom in, or filter by country, year, or keyword below.
 				</p>
 
 				<section class="map-section" aria-label="Interactive travel map">
 					<div id="travel-map" class="travel-map" role="region" aria-label="World map of blog post locations"></div>
-					<div id="map-filter-banner" class="map-filter-banner" hidden>
-						<span id="map-filter-label"></span>
-						<button type="button" id="clear-map-filter" class="button small">Show all locations</button>
-					</div>
 				</section>
 
-				<div class="filter-bar">
-					<input type="search" id="blog-search" placeholder="Search posts, places, or tags..." aria-label="Search blog posts" />
-					<select id="blog-year" aria-label="Filter by year">
-						<option value="">All years</option>
-						{% for year in years %}
-						<option value="{{ year }}">{{ year }}</option>
-						{% endfor %}
-					</select>
-					<select id="blog-tag" aria-label="Filter by tag">
-						<option value="">All tags</option>
-						{% for tag in top_tags %}
-						<option value="{{ tag }}">{{ tag }}</option>
-						{% endfor %}
-					</select>
-				</div>
-
-				<div class="archive-toolbar">
-					<div class="group-toggle" role="group" aria-label="Group posts by">
-						<button type="button" class="button small primary" data-group-mode="region" aria-pressed="true">Continent &rsaquo; Country</button>
-						<button type="button" class="button small" data-group-mode="year" aria-pressed="false">By Year</button>
+				<section id="archive-results" class="archive-results-anchor" aria-label="Blog post filters and archive">
+					<div id="map-filter-banner" class="map-filter-banner" hidden>
+						<span id="map-filter-label"></span>
+						<button type="button" id="clear-map-filter" class="button small">Clear filter</button>
 					</div>
-					<div class="archive-toolbar-right">
-						<span id="filter-status" class="filter-status" aria-live="polite">
-							Showing {{ total_posts }} of {{ total_posts }} posts
-						</span>
-						<button type="button" id="toggle-all-groups" class="button small">Expand all</button>
-					</div>
-				</div>
 
-				<!-- View 1: Continent > Country Expanders -->
-				<div id="archive-by-region" class="archive-tree" data-archive-view="region">
-					{% for continent in continent_groups %}
-					<details class="archive-group archive-group-continent" data-continent-group>
-						<summary class="archive-summary">
-							<span class="archive-summary-title">{{ continent.name }}</span>
-							<span class="archive-count" data-group-count>{{ continent.post_count }}</span>
-						</summary>
-						<div class="archive-group-body">
-							{% for country in continent.countries %}
-							<details class="archive-group archive-group-country" data-country-group>
-								<summary class="archive-summary archive-summary-sub">
-									<span class="archive-summary-title">{{ country.name }}</span>
-									<span class="archive-count" data-group-count>{{ country.posts | length }}</span>
-								</summary>
-								<div class="archive-group-body">
-									<div class="card-grid">
-										{% for post in country.posts %}
-										<article
-											class="post-card"
-											data-post-card
-											data-title="{{ post.title }}"
-											data-excerpt="{{ post.excerpt }}"
-											data-year="{{ post.year }}"
-											data-location="{{ post.location_label or '' }}"
-											data-country="{{ post.location_country or '' }}"
-											data-tags="{{ post.tags | join(',') }}"
-										>
-											{% if post.featured_image %}
-											<a href="{{ post.url }}" style="border-bottom:none;">
-												<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" />
-											</a>
-											{% endif %}
-											<div class="post-card-body">
-												<div class="post-meta">
-													{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
-													{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
-												</div>
-												<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
-												<p class="post-excerpt">{{ post.excerpt }}</p>
-												<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
-											</div>
-										</article>
-										{% endfor %}
-									</div>
+					<div class="filter-bar">
+						<input type="search" id="blog-search" placeholder="Search posts, places, or tags..." aria-label="Search blog posts" />
+						<select id="blog-country" aria-label="Filter by country">
+							<option value="">All countries ({{ total_countries }})</option>
+							{% for country in countries %}
+							<option value="{{ country }}">{{ country }}</option>
+							{% endfor %}
+						</select>
+						<select id="blog-year" aria-label="Filter by year">
+							<option value="">All years</option>
+							{% for year in years %}
+							<option value="{{ year }}">{{ year }}</option>
+							{% endfor %}
+						</select>
+					</div>
+
+					<div class="archive-toolbar">
+						<div class="group-toggle" role="group" aria-label="Browse posts by">
+							<button type="button" class="button small primary" data-group-mode="region" aria-pressed="true">By Region</button>
+							<button type="button" class="button small" data-group-mode="year" aria-pressed="false">By Year</button>
+						</div>
+						<div class="archive-toolbar-right">
+							<span id="filter-status" class="filter-status" aria-live="polite">
+								Select a region, country, or filter to browse {{ total_posts }} posts
+							</span>
+						</div>
+					</div>
+
+					<!-- Compact Continent > Country Chips -->
+					<div id="archive-by-region" class="region-browser" data-archive-view="region">
+						{% for continent in continent_groups %}
+						<details class="archive-group archive-group-continent" data-continent-group>
+							<summary class="archive-summary">
+								<span class="archive-summary-title">{{ continent.name }}</span>
+								<span class="archive-count" data-group-count>{{ continent.post_count }}</span>
+							</summary>
+							<div class="archive-group-body">
+								<div class="country-chip-grid">
+									{% for country in continent.countries %}
+									<button
+										type="button"
+										class="country-chip"
+										data-country-chip="{{ country.name }}"
+									>
+										<span>{{ country.name }}</span>
+										<span class="country-chip-count">{{ country.posts | length }}</span>
+									</button>
+									{% endfor %}
 								</div>
-							</details>
+							</div>
+						</details>
+						{% endfor %}
+					</div>
+
+					<!-- Compact Year Chips -->
+					<div id="archive-by-year" class="year-browser" data-archive-view="year" hidden>
+						<div class="country-chip-grid">
+							{% for yg in year_groups %}
+							<button
+								type="button"
+								class="country-chip"
+								data-year-chip="{{ yg.year }}"
+							>
+								<span>{{ yg.year }}</span>
+								<span class="country-chip-count">{{ yg.posts | length }}</span>
+							</button>
 							{% endfor %}
 						</div>
-					</details>
-					{% endfor %}
-				</div>
+					</div>
 
-				<!-- View 2: Year Expanders -->
-				<div id="archive-by-year" class="archive-tree" data-archive-view="year" hidden>
-					{% for yg in year_groups %}
-					<details class="archive-group archive-group-year" data-year-group>
-						<summary class="archive-summary">
-							<span class="archive-summary-title">{{ yg.year }}</span>
-							<span class="archive-count" data-group-count>{{ yg.posts | length }}</span>
-						</summary>
-						<div class="archive-group-body">
-							<div class="card-grid">
-								{% for post in yg.posts %}
-								<article
-									class="post-card"
-									data-post-card
-									data-title="{{ post.title }}"
-									data-excerpt="{{ post.excerpt }}"
-									data-year="{{ post.year }}"
-									data-location="{{ post.location_label or '' }}"
-									data-country="{{ post.location_country or '' }}"
-									data-tags="{{ post.tags | join(',') }}"
-								>
-									{% if post.featured_image %}
-									<a href="{{ post.url }}" style="border-bottom:none;">
-										<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" />
-									</a>
-									{% endif %}
-									<div class="post-card-body">
-										<div class="post-meta">
-											{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
-											{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
-										</div>
-										<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
-										<p class="post-excerpt">{{ post.excerpt }}</p>
-										<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
-									</div>
-								</article>
-								{% endfor %}
+					<!-- Single Flat Results Grid (shown when any filter, country, year, or map pin is active) -->
+					<div id="filtered-post-grid" class="card-grid" hidden>
+						{% for post in posts %}
+						<article
+							class="post-card"
+							data-post-card
+							data-title="{{ post.title }}"
+							data-excerpt="{{ post.excerpt }}"
+							data-year="{{ post.year }}"
+							data-location="{{ post.location_label or '' }}"
+							data-country="{{ post.location_country or '' }}"
+							data-tags="{{ post.tags | join(',') }}"
+						>
+							{% if post.featured_image %}
+							<a href="{{ post.url }}" style="border-bottom:none;">
+								<img class="post-card-thumb" src="{{ post.featured_image }}" alt="{{ post.title }}" loading="lazy" decoding="async" />
+							</a>
+							{% endif %}
+							<div class="post-card-body">
+								<div class="post-meta">
+									{{ post.date_display }} &middot; {{ post.reading_minutes }} min read
+									{% if post.location_label %} &middot; {{ post.location_label }}{% endif %}
+								</div>
+								<h3><a href="{{ post.url }}" class="post-card-link">{{ post.title }}</a></h3>
+								<p class="post-excerpt">{{ post.excerpt }}</p>
+								<a href="{{ post.url }}" class="post-card-link">Read post &rarr;</a>
 							</div>
-						</div>
-					</details>
-					{% endfor %}
-				</div>
+						</article>
+						{% endfor %}
+					</div>
+				</section>
 			</main>
 
 			<footer id="footer">

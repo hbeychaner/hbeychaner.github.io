@@ -83,8 +83,8 @@ def test_site_renderer_builds_hub_archive_and_posts(tmp_path: Path) -> None:
 
     blog_html = (tmp_path / "dist" / "blog" / "index.html").read_text(encoding="utf-8")
     assert "data-continent-group" in blog_html
-    assert "data-country-group" in blog_html
-    assert "data-year-group" in blog_html
+    assert "data-country-chip" in blog_html
+    assert "data-year-chip" in blog_html
     assert "Asia" in blog_html
     assert "Japan" in blog_html
 
