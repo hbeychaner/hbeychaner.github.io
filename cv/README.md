@@ -31,4 +31,4 @@ This directory contains the LaTeX source for Brandon Eychaner's CV using the [Aw
      ```
    - `resume.tex` automatically includes `cv/contact.tex` when present locally, while public GitHub builds keep your email private.
 4. **Automatic Web Publishing**:
-   - On every push to `main`, `.github/workflows/deploy.yml` compiles `cv/resume.tex` with `xelatex` and publishes the fresh PDF to `/assets/cv.pdf` on `https://hbeychaner.github.io`.
+   - On every push to `main`, `.github/workflows/deploy.yml` compiles `cv/resume.tex` with `xelatex` and publishes the fresh PDF to `/assets/cv.pdf` on `https://travel-acorn.com`.

@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Pointed site `base_url` (`sitemap.xml`, `robots.txt`) and CV `\homepage` to custom domain `https://travel-acorn.com`.
+
 ### Removed
 - Deleted leftover link-only deal stub post `content/posts/2015-01-12-cheap-rt-kc-to-vegas.md` (leaving 130 full travel posts).
 
